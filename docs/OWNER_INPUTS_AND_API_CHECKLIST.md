@@ -1,44 +1,21 @@
-# KIVO — Pending Owner Actions & API Checklist
+# KIVO — Pending Owner Actions Checklist
 
-> **Security rule:** NEVER put real API keys, database passwords, account tokens, or secrets in this file or commit them to Git. Paste real values only into your git-ignored `.env.local` or your cloud secret manager.
+> **Live URLs**
+> - **Frontend (Vercel):** `https://kivo-weld-sigma.vercel.app`
+> - **Backend API (Render):** `https://kivo-intelligence-platform.onrender.com`
 >
-> All completed/verified items and paid-only API keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`) have been removed. This file lists **only what is still pending** on the free-tier POC stack.
+> All completed engineering, integration, database, storage, AI, and deployment steps have been removed. Only **owner dashboard actions** remain.
 
 Last updated: 2026-12-20
 
----
-
-## 1. Pending Now — Credentials & Security (Requires Your Account Login)
-
-| # | Item | Status | Exact Action Required | Env Vars / Location |
-|---|---|---|---|---|
-| 1 | **Disable Public `r2.dev` Access (SECURITY)** | `HIGH PRIORITY` | You shared `pub-*.r2.dev`, which means public read access is enabled on `kivo`. Disable it in **R2 → `kivo` → Settings → Public Development URL** so private user files are never publicly readable. | Cloudflare R2 Dashboard |
-| 2 | **Cloudflare R2 CORS Policy** *(for direct browser uploads)* | `OWNER ACTION REQUIRED` | In Cloudflare R2 → bucket **`kivo`** → **Settings** → **CORS Policy**, paste the JSON rule allowing `PUT`, `GET`, and `HEAD` from `http://localhost:3000` (and your Vercel URL later). | Cloudflare R2 Dashboard |
-| 3 | **Rotate Keys Shared in Chat** | `OWNER ACTION REQUIRED` | Rotate the credentials pasted in chat in their dashboards and update `.env.local` + cloud env vars: **Cloudflare** API/R2 token, **Neon** `neondb_owner` password (https://console.neon.tech), **Groq** API key (https://console.groq.com/keys), **OpenRouter** API key (https://openrouter.ai/keys), **Upstash** Redis token (https://console.upstash.com), and **LangSmith** key (https://smith.langchain.com). | `.env.local` + cloud env vars |
-| 4 | **Reload & Authorize Upstash MCP** | `OWNER ACTION REQUIRED` | Reload Antigravity and complete the Upstash OAuth browser sign-in when prompted (leave read-only off if you want MCP to create/update resources). | Antigravity MCP (`upstash`) |
-| 5 | **LangSmith API Key Returns `403 Forbidden`** | `BLOCKED (403)` | Current key in `.env.local` returned HTTP `403 Forbidden` on both US (`api.smith.langchain.com`) and EU (`eu.api.smith.langchain.com`) endpoints (`/sessions`, `/workspaces`, `POST /runs`). `LANGSMITH_TRACING` is kept `false`. Create a fresh Personal API Key with Tracing enabled in https://smith.langchain.com (Settings → API Keys), save it to `.env.local`, and re-test. | `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true` |
-
----
-
-## 2. Pending — Public Deployment (Free Tiers Available)
-
-| # | Item | Status | Exact Action Required | Required Env Vars / Setup |
-|---|---|---|---|---|
-| 7 | **Frontend Hosting (Vercel)** | `OWNER ACTION REQUIRED` | Connect GitHub repo `parth022002/kivo-intelligence-platform` with root directory **`apps/web`**. | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_BASE_URL`, `NEON_REALTIME_URL`, `NEON_REALTIME_SECRET`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` |
-| 8 | **Backend API Hosting (Render / Fly.io / Railway)** | `OWNER ACTION REQUIRED` | Deploy `apps/api/Dockerfile` as a web service and set `CORS_ORIGINS` / `APP_BASE_URL` to your live Vercel URL. Generate a strong `JOB_SIGNING_SECRET` (`openssl rand -hex 32`). | All server secrets from `.env.local` + `APP_ENV=production`, `CORS_ORIGINS`, `APP_BASE_URL`, `API_BASE_URL`, `JOB_SIGNING_SECRET` |
-| 9 | **Background Worker Hosting** | `OWNER ACTION REQUIRED` | Deploy `apps/worker/Dockerfile` using the same Neon, Upstash Redis, R2, and Groq/OpenRouter env vars as the API. | `DATABASE_URL`, `REDIS_URL`, `CELERY_BROKER_URL`, `CELERY_RESULT_BACKEND`, `JOB_SIGNING_SECRET`, `STORAGE_*`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` |
-
----
-
-## 3. Pending — Before Real Users / Public Launch
-
-| # | Item | Status | Exact Action Required |
+| # | Item | Priority | Exact Action Required |
 |---|---|---|---|
-| 10 | **Legal & Privacy Counsel Sign-Off** | `DRAFTED — SIGN-OFF` | Draft Privacy Notice, Terms of Service, and DPDP Act / CERT-In readiness matrix are completed in `docs/legal/`. Have licensed Indian counsel fill entity/Grievance Officer placeholders and approve before public launch. |
-
----
-
-## Secrets Reference (Names Only — Never Commit Values)
-
-- **Needs valid key to enable tracing:** `LANGSMITH_API_KEY` (`LANGSMITH_TRACING=false` until fixed)
-- **Deployment-only new secret:** `JOB_SIGNING_SECRET` (generate with `openssl rand -hex 32`)
+| 1 | **Fix CORS on Render (Unblocks Vercel → Render API)** | **`DO NOW (15 sec)`** | In Render (`kivo-intelligence-platform`) → **Environment**, set:<br>• `APP_BASE_URL=https://kivo-weld-sigma.vercel.app`<br>• `API_BASE_URL=https://kivo-intelligence-platform.onrender.com`<br>• `CORS_ORIGINS=https://kivo-weld-sigma.vercel.app,http://localhost:3000`<br>Click **Save Changes** (auto-restarts). Live probe confirmed `CORS_PREFLIGHT 400 acao=null` until this is updated. |
+| 2 | **Update `NEXT_PUBLIC_APP_URL` on Vercel** | `DO NOW` | In Vercel → Settings → Environment Variables, confirm `NEXT_PUBLIC_APP_URL=https://kivo-weld-sigma.vercel.app`. |
+| 3 | **Disable Public `r2.dev` Access (SECURITY)** | **`HIGH PRIORITY`** | Live probe confirmed uploaded objects are publicly readable at `pub-*.r2.dev` (`status=200 exposed=True`). Disable **Public Development URL** in **Cloudflare R2 → `kivo` → Settings**. |
+| 4 | **Cloudflare R2 CORS Policy** | `DO NOW` | In **Cloudflare R2 → `kivo` → Settings → CORS Policy**, allow `GET`, `PUT`, `HEAD` from `https://kivo-weld-sigma.vercel.app` and `http://localhost:3000`. |
+| 5 | **Rotate Keys Shared in Chat** | `RECOMMENDED` | Rotate **Cloudflare** token, **Neon** `neondb_owner` password, **Groq** key, **OpenRouter** key, **Upstash** token, and **LangSmith** key in their dashboards, then update `.env.local` + Render/Vercel env vars. |
+| 6 | **Reload & Authorize Upstash MCP** | `OPTIONAL` | Reload Antigravity and complete the Upstash OAuth browser sign-in prompt. |
+| 7 | **Fresh LangSmith API Key** | `OPTIONAL` | Current key returned `403 Forbidden` on US & EU endpoints (`LANGSMITH_TRACING=false`). Replace in `.env.local` / Render only if you want redacted live traces. |
+| 8 | **Optional Celery Worker on Render** | `OPTIONAL` | Only if offloading heavy background jobs: create a Render Background Worker (`Root Directory: apps/worker`, `Runtime: Docker`) using the same env vars as `.env.render`. |
+| 9 | **Legal & Privacy Counsel Sign-Off** | `BEFORE PUBLIC LAUNCH` | Drafts are ready in `docs/legal/` (DPDP Act 2023 / CERT-In). Have licensed Indian counsel fill entity/Grievance Officer details and approve before public users. |
