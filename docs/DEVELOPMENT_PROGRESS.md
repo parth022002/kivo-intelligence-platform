@@ -23,9 +23,9 @@ Last updated: 2026-12-20
 | Phase 4 | Learn Studio (Subjects, Topic Map, Diagnostic, Planner, LangGraph Tutor, Practice, Reviews, Progress, PDF/DOCX export) | **LIVE VERIFIED** | Live E2E tutor on Neon, `next build` clean |
 | Phase 5 | Research, Insight & Case Studios (`/studios/*`, `/research`, `/insight`, `/case`) | **LIVE VERIFIED** | Evidence Matrix + citation verifier, deterministic CSV profiler & outlier auditor, Best/Base/Worst scenario EV math, live Groq + Neon persistence |
 | Phase 6 | Integration, Quality & Security Hardening | **ENGINEERING VERIFIED** *(owner dashboard gates remain)* | `ruff` clean, `pytest` 26/26, `eslint` 0, `tsc` 0, `next build` 16/16, `FULL_REPO_SECRET_SCAN_CLEAN(140_files)`, live cross-phase E2E (`R2_BUCKET_REMAINING_COUNT=0`) |
-| Phase 7 | Cloud Deployment (Render API + Vercel Web) | **LIVE DEPLOYED** *(CORS update pending on Render)* | Vercel `11/11` routes `200 OK`; Render `PROD_WS_CREATE: 201`, `PROD_R2_UPLOAD: 201 ready`, `PROD_CASE_GROQ: 201`, `PROD_CLEANUP: 202` |
-| Phase 8 | Final Live Verification | **NEARLY COMPLETE** | Caught `CORS_PREFLIGHT 400 acao=null` — update `CORS_ORIGINS` on Render to `https://kivo-weld-sigma.vercel.app`, then re-probe |
+| Phase 7 | Cloud Deployment (Render API + Vercel Web) | **100% LIVE** | Vercel `11/11` routes `200 OK`; Render `PROD_WS_CREATE: 201`, `PROD_R2_UPLOAD: 201 ready`, `PROD_CASE_GROQ: 201`, `PROD_CLEANUP: 202` |
+| Phase 8 | Final Live Verification | **100% LIVE VERIFIED** | `CORS_PREFLIGHT 200 acao=https://kivo-weld-sigma.vercel.app`, `CORS_GET` `200` on `/health`, `/health/ready`, `/workspaces`, `VERCEL_REALTIME 200 configured=true` |
 
-## Remaining External / Owner-Only Items
-- **Update Render env vars (15 sec):** `APP_BASE_URL=https://kivo-weld-sigma.vercel.app`, `API_BASE_URL=https://kivo-intelligence-platform.onrender.com`, `CORS_ORIGINS=https://kivo-weld-sigma.vercel.app,http://localhost:3000`.
-- **Other owner-only items:** **Disable public `r2.dev` URL** (`status=200 exposed=True`), add R2 CORS JSON, rotate keys pasted in chat, optional fresh LangSmith key (current returns `403`), reload/authorize `upstash` MCP, counsel sign-off on `docs/legal/`.
+## Remaining Optional / Security Dashboard Items
+- **High Priority Security:** **Disable public `r2.dev` URL** on Cloudflare R2 bucket `kivo` (`status=200 exposed=True` during probe) + add `https://kivo-weld-sigma.vercel.app` to R2 CORS Policy (`GET`, `PUT`, `HEAD`).
+- **Recommended / Optional:** Rotate keys pasted in chat, optional fresh LangSmith key (current returns `403`), reload/authorize `upstash` MCP, optional Render Celery worker, counsel sign-off on `docs/legal/` before public users.
