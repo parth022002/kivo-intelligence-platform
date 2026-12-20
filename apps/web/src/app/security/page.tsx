@@ -74,13 +74,13 @@ export default function SecurityPage() {
         </div>
 
         <section className="mt-12 rounded-[12px] border border-[#3a5068] bg-[#1c3048] p-6">
-          <h2 className="text-lg font-semibold text-white">Release 1 Upload &amp; AI Safety Limits</h2>
+          <h2 className="text-lg font-semibold text-white">Upload &amp; AI Safety Limits</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm text-[#c1cfdc]">
             {[
-              "Allowed: PDF, DOCX, PPTX",
+              "Allowed: PDF, DOCX, PPTX, CSV",
               "Max size: 25 MB per file",
               "Max 150 pages / 100 slides",
-              "OCR disabled (scanned flagged)",
+              "Local RapidOCR enabled",
             ].map((item) => (
               <div key={item} className="flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-[#31b58d]" aria-hidden="true" />
@@ -89,11 +89,19 @@ export default function SecurityPage() {
             ))}
           </div>
           <p className="mt-5 text-xs text-[#93a7ba]">
-            Important note: Kivo security documentation describes engineering controls and
-            release gates — not a legal opinion or independent certification. Qualified Indian
-            counsel review is scheduled prior to the real-user pilot (Gate G4).
+            Important note: Kivo security documentation describes engineering controls — not a
+            formal legal opinion or independent certification.
           </p>
         </section>
+
+        <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#3a5068] pt-5 text-xs text-[#93a7ba]">
+          <p>© 2026 KIVO Intelligence Platform · Developed by <strong className="text-white">Parth Ahuja</strong>.</p>
+          <div className="flex gap-4 text-[#73d7b5]">
+            <Link href="/contact" className="hover:underline">Contact</Link>
+            <Link href="/privacy" className="hover:underline">Privacy</Link>
+            <Link href="/terms" className="hover:underline">Terms</Link>
+          </div>
+        </footer>
       </main>
     </div>
   );

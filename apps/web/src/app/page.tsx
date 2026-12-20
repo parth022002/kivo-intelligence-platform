@@ -104,6 +104,7 @@ export default function HomePage() {
             <a href="#workflow" className="hover:text-white transition-colors">How it works</a>
             <a href="#foundation" className="hover:text-white transition-colors">Foundation</a>
             <Link href="/security" className="hover:text-white transition-colors">Trust & privacy</Link>
+            <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </nav>
           <div className="flex items-center gap-3">
             <Badge tone="neutral" className="hidden sm:inline-flex">POC Mode</Badge>
@@ -277,25 +278,32 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="mx-auto max-w-[1200px] px-4 py-10 lg:px-6">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-4">
-            <KivoLogoLockup variant="on-dark" showDescriptor={false} compact />
-            <div className="text-xs text-[#93a7ba]">
-              <p className="font-medium text-[#c1cfdc]">Kivo Intelligence Platform · Learn · Research · Insight · Case</p>
-              <p className="mt-0.5 flex items-center gap-1.5">
-                <Layers className="h-3.5 w-3.5 text-[#31b58d]" aria-hidden="true" />
-                Learn. Discover. Understand.
-              </p>
+      <footer className="border-t border-[#3a5068]/60 bg-[#102033]">
+        <div className="mx-auto max-w-[1200px] px-4 py-10 lg:px-6">
+          <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-4">
+              <KivoLogoLockup variant="on-dark" showDescriptor={false} compact />
+              <div className="text-xs text-[#93a7ba]">
+                <p className="font-medium text-[#c1cfdc]">
+                  © 2026 Kivo Intelligence Platform · Developed by{" "}
+                  <strong className="text-white">Parth Ahuja</strong>. All rights reserved.
+                </p>
+                <p className="mt-0.5 flex items-center gap-1.5">
+                  <Layers className="h-3.5 w-3.5 text-[#31b58d]" aria-hidden="true" />
+                  Learn. Discover. Understand.
+                </p>
+              </div>
             </div>
-          </div>
-          <div className="flex flex-wrap gap-5 text-xs text-[#c1cfdc]">
-            <Link href="/learn" className="hover:text-white">Learn Studio</Link>
-            <Link href="/vault" className="hover:text-white">Knowledge Vault</Link>
-            <Link href="/security" className="hover:text-white">Security</Link>
-            <Link href="/privacy" className="hover:text-white">Privacy</Link>
-            <Link href="/terms" className="hover:text-white">Terms</Link>
-            <Link href="/settings" className="hover:text-white">Settings</Link>
+            <div className="flex flex-wrap gap-5 text-xs text-[#c1cfdc]">
+              <Link href="/assistant" className="hover:text-[#c7ea63]">Agentic AI</Link>
+              <Link href="/learn" className="hover:text-white">Learn Studio</Link>
+              <Link href="/vault" className="hover:text-white">Knowledge Vault</Link>
+              <Link href="/contact" className="hover:text-white">Contact</Link>
+              <Link href="/security" className="hover:text-white">Security</Link>
+              <Link href="/privacy" className="hover:text-white">Privacy</Link>
+              <Link href="/terms" className="hover:text-white">Terms</Link>
+              <Link href="/settings" className="hover:text-white">Settings</Link>
+            </div>
           </div>
         </div>
       </footer>

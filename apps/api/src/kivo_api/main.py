@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from kivo_api.api.v1 import (
     agent,
+    contact,
     evidence,
     exports,
     health,
@@ -77,6 +78,7 @@ app.include_router(evidence.router, prefix=settings.api_prefix)
 app.include_router(learn.router, prefix=settings.api_prefix)
 app.include_router(studios.router, prefix=settings.api_prefix)
 app.include_router(agent.router, prefix=settings.api_prefix)
+app.include_router(contact.router, prefix=settings.api_prefix)
 app.include_router(exports.router, prefix=settings.api_prefix)
 
 

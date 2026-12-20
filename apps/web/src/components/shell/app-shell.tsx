@@ -13,6 +13,7 @@ import {
   Home,
   Library,
   LineChart,
+  Mail,
   Menu,
   Moon,
   PanelRightClose,
@@ -168,6 +169,19 @@ export function AppShell({
 
       <div className="border-t border-[var(--kivo-border)] p-3 space-y-1">
         <Link
+          href="/contact"
+          onClick={onNavigate}
+          className={cn(
+            "flex items-center gap-3 rounded-[10px] px-2.5 py-2 text-sm font-medium transition-colors",
+            pathname === "/contact"
+              ? "bg-[var(--kivo-surface)] text-[var(--kivo-text)] border border-[var(--kivo-border-strong)]"
+              : "text-[var(--kivo-text-secondary)] hover:bg-[var(--kivo-surface-alt)] hover:text-[var(--kivo-text)] border border-transparent"
+          )}
+        >
+          <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+          {!collapsed && <span>Contact &amp; Feedback</span>}
+        </Link>
+        <Link
           href="/settings"
           onClick={onNavigate}
           className={cn(
@@ -296,8 +310,19 @@ export function AppShell({
 
         {/* Body + optional right context/evidence panel */}
         <div className="flex flex-1 min-h-0">
-          <main className="flex-1 min-w-0 px-4 py-6 lg:px-6">
-            <div className="mx-auto max-w-[1440px]">{children}</div>
+          <main className="flex-1 min-w-0 px-4 py-6 lg:px-6 flex flex-col">
+            <div className="mx-auto w-full max-w-[1440px] flex-1">{children}</div>
+            <footer className="mx-auto mt-10 flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 border-t border-[var(--kivo-border)] pt-4 text-[11px] text-[var(--kivo-text-muted)]">
+              <p>
+                © 2026 KIVO Intelligence Platform · Developed by{" "}
+                <strong className="text-[var(--kivo-text-secondary)]">Parth Ahuja</strong>. All rights reserved.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Link href="/contact" className="hover:text-[var(--kivo-text)]">Contact</Link>
+                <Link href="/privacy" className="hover:text-[var(--kivo-text)]">Privacy</Link>
+                <Link href="/terms" className="hover:text-[var(--kivo-text)]">Terms</Link>
+              </div>
+            </footer>
           </main>
           {rightPanel && contextOpen && (
             <aside className="hidden w-[340px] shrink-0 border-l border-[var(--kivo-border)] bg-[var(--kivo-bg-elevated)] p-4 overflow-y-auto xl:block">

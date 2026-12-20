@@ -82,9 +82,13 @@ export default function TermsPage() {
           jurisdiction before commercial public launch.
         </p>
 
-        <div className="flex gap-4 text-xs text-[#73d7b5]">
-          <Link href="/privacy" className="hover:underline">Privacy Notice</Link>
-          <Link href="/security" className="hover:underline">Security Standard</Link>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#3a5068] pt-5 text-xs text-[#93a7ba]">
+          <p>© 2026 KIVO Intelligence Platform · Developed by <strong className="text-white">Parth Ahuja</strong>.</p>
+          <div className="flex gap-4 text-[#73d7b5]">
+            <Link href="/contact" className="hover:underline">Contact</Link>
+            <Link href="/privacy" className="hover:underline">Privacy Notice</Link>
+            <Link href="/security" className="hover:underline">Security Standard</Link>
+          </div>
         </div>
       </main>
     </div>
