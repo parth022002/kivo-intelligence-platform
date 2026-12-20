@@ -4,19 +4,15 @@ import {
   ArrowUpRight,
   BookOpen,
   Briefcase,
-  Calculator,
   CheckCircle2,
   Compass,
-  Cpu,
-  Database,
-  FileCheck2,
-  GitBranch,
+  FlaskConical,
+  GraduationCap,
   LineChart,
-  Lock,
-  ScanText,
-  Search,
+  Lightbulb,
   ShieldCheck,
   Sparkles,
+  Users,
 } from "lucide-react";
 import { HeroAmbientCanvas } from "@/components/brand/hero-ambient-canvas";
 import { KivoLogoLockup } from "@/components/brand/kivo-logo";
@@ -24,112 +20,111 @@ import { KivoLogoLockup } from "@/components/brand/kivo-logo";
 const studios = [
   {
     name: "Kivo Learn",
-    desc: "Turn lecture PDFs, DOCX, and PPTX into structured, evidence-backed mastery workflows.",
+    desc: "Study smarter and actually remember what you read — from exam prep to deep mastery.",
     href: "/learn",
     icon: BookOpen,
     accent: "#31b58d",
     features: [
-      "Editable topic maps & diagnostic baseline",
-      "LangGraph hint-first tutor with [S1] citations",
-      "Mastery gate & UTC spaced-review queue",
+      "Turns PDFs, docs & slides into clear topic maps",
+      "AI tutor that guides with hints before telling",
+      "Practice questions & smart revision reminders",
     ],
   },
   {
     name: "Kivo Research",
-    desc: "Compare uploaded sources rigorously with contradiction checks and traceable claims.",
+    desc: "Compare readings side by side, uncover conflicts, and build trusted summaries faster.",
     href: "/research",
     icon: Compass,
     accent: "#a6e9d2",
     features: [
-      "Agreement vs contradiction synthesis",
-      "Structured Evidence Matrix with caveats",
-      "Claim & ClaimEvidence lineage in Postgres",
+      "Separates where sources agree and disagree",
+      "Side-by-side findings with honest caveats",
+      "Every takeaway linked to its exact passage",
     ],
   },
   {
     name: "Kivo Insight",
-    desc: "Deterministic CSV auditing with transparent stats — zero hallucinated metrics.",
+    desc: "Understand any spreadsheet in seconds — spot data issues without complex formulas.",
     href: "/insight",
     icon: LineChart,
     accent: "#d5f477",
     features: [
-      "Missingness, duplicate rows & type drift",
-      "Min / median / mean / max & |z| > 3 outliers",
-      "AI audit summary grounded in exact stats",
+      "Instant missing data & duplicate checks",
+      "Clear min, median, max & unusual values",
+      "Plain-English summary grounded in real numbers",
     ],
   },
   {
     name: "Kivo Case",
-    desc: "Separate source facts, assumptions, and scenario math in reviewable decision memos.",
+    desc: "Break down real-world decisions clearly with structured thinking and scenario math.",
     href: "/case",
     icon: Briefcase,
     accent: "#6dceaa",
     features: [
-      "Best / Base / Worst expected-value math",
-      "Editable issue trees & blind-spot analysis",
-      "Evidence-linked draft recommendations",
+      "Compares Best, Base & Worst-case outcomes",
+      "Keeps verified facts separate from assumptions",
+      "Structured decision memos you stay in control of",
     ],
   },
 ];
 
-const ragPipeline = [
+const audiences = [
   {
-    title: "Ingest & OCR",
-    desc: "PDF, DOCX, PPTX, and CSV validated by signature & macro checks, stored privately in Cloudflare R2. Scanned PDFs run local RapidOCR automatically.",
-    icon: ScanText,
+    title: "Students",
+    desc: "Turn dense lecture slides and textbooks into guided study sessions, practice checks, and confident exam readiness.",
+    icon: GraduationCap,
     color: "#31b58d",
   },
   {
-    title: "BM25 + RRF Search",
-    desc: "Multi-query Okapi BM25 scoring with stopword filtering and Reciprocal Rank Fusion retrieves only authorized workspace passages.",
-    icon: Search,
+    title: "Professors & Educators",
+    desc: "Encourage genuine critical thinking with hint-first guidance and transparent citations tied directly to course material.",
+    icon: Users,
     color: "#a6e9d2",
   },
   {
-    title: "CRAG Self-Retry",
-    desc: "Cyclic LangGraph state machine grades retrieval relevance. Weak matches automatically rewrite broader queries and retry before answering.",
-    icon: GitBranch,
+    title: "Researchers & Analysts",
+    desc: "Synthesize papers, audit CSV datasets, and verify every claim against its original page or slide in seconds.",
+    icon: FlaskConical,
     color: "#d5f477",
   },
   {
-    title: "Verify & Cite",
-    desc: "Server-issued [S1] Citation Resolver links every claim to its exact page or slide and strips any unsupported or fabricated tag.",
-    icon: FileCheck2,
+    title: "Lifelong Learners",
+    desc: "Organize books, reports, and personal notes inside one calm, private library built to grow with your curiosity.",
+    icon: Lightbulb,
     color: "#6dceaa",
   },
 ];
 
-const stackGroups = [
+const promises = [
   {
-    label: "Frontend",
-    items: "Next.js 15 · React 19 · TypeScript · Tailwind v4 · Three.js · Vercel",
+    label: "Proof with every answer",
+    detail: "Click any citation to read the exact page or slide — never guess whether AI made something up.",
   },
   {
-    label: "Backend & AI",
-    items: "FastAPI · LangGraph · LangChain · Groq & OpenRouter · SSE Streaming · Render",
+    label: "Your files stay private",
+    detail: "Every workspace is strictly isolated and your documents are never used to train AI models.",
   },
   {
-    label: "Data & Storage",
-    items: "Neon PostgreSQL 18 · pgvector · Neon Realtime · Cloudflare R2 · Upstash Redis",
+    label: "Teaches before telling",
+    detail: "Built for real comprehension, giving thoughtful clues and guiding questions before direct answers.",
   },
   {
-    label: "Security & Safety",
-    items: "FORCE RLS (NOBYPASSRLS role) · ClamAV TCP Scanner · AST-Safe Calc · Redacted Logs",
+    label: "Works with everyday files",
+    detail: "Upload PDFs (including scanned pages), Word documents, PowerPoint slides, and CSV spreadsheets.",
   },
 ];
 
-const agentPreviewSteps = [
-  { label: "plan_and_rewrite", detail: "Decomposed into 2 BM25 sub-queries", ms: "14 ms", color: "#a6e9d2" },
-  { label: "search_vault", detail: "BM25 + RRF fused 6 ranked passages", ms: "42 ms", color: "#31b58d" },
-  { label: "grade_evidence", detail: "CRAG grade: STRONG (0.78 overlap)", ms: "1 ms", color: "#d5f477" },
-  { label: "safe_calculate", detail: "AST eval: 150000 × 1.12³ = 210,739.2", ms: "1 ms", color: "#6dceaa" },
-  { label: "citation_verifier", detail: "Verified [S1] · 0 invalid tags stripped", ms: "2 ms", color: "#c7ea63" },
+const exampleSteps = [
+  { label: "Searched your library", detail: "Matched Finance Ch. 4 notes", color: "#a6e9d2" },
+  { label: "Verified exact page", detail: "Page 12 · Capital Budgeting", color: "#31b58d" },
+  { label: "Checked understanding", detail: "Chose hint-first study mode", color: "#d5f477" },
+  { label: "Confirmed accuracy", detail: "All claims linked to source", color: "#c7ea63" },
 ];
 
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-[#14263b] text-white flex flex-col">
-      {/* Slim sticky header */}
+      {/* Slim sticky navigation */}
       <header className="sticky top-0 z-40 border-b border-white/10 bg-[#14263b]/85 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between px-5">
           <Link href="/" aria-label="Kivo Intelligence Platform">
@@ -140,9 +135,9 @@ export default function HomePage() {
             aria-label="Primary"
           >
             <a href="#studios" className="hover:text-white transition-colors">Studios</a>
-            <a href="#agentic-rag" className="hover:text-white transition-colors">Agentic RAG</a>
-            <a href="#architecture" className="hover:text-white transition-colors">Architecture</a>
-            <Link href="/security" className="hover:text-white transition-colors">Security</Link>
+            <a href="#who-its-for" className="hover:text-white transition-colors">Who it&apos;s for</a>
+            <a href="#why-kivo" className="hover:text-white transition-colors">Why Kivo</a>
+            <Link href="/security" className="hover:text-white transition-colors">Privacy & trust</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
           </nav>
           <div className="flex items-center gap-2.5">
@@ -151,7 +146,7 @@ export default function HomePage() {
               className="hidden sm:inline-flex items-center gap-1.5 rounded-[8px] border border-white/15 px-3 py-1.5 text-[13px] font-medium text-[#d8e3ed] hover:bg-white/[0.06] transition-colors"
             >
               <Sparkles className="h-3.5 w-3.5 text-[#c7ea63]" aria-hidden="true" />
-              AI Copilot
+              Ask Kivo AI
             </Link>
             <Link
               href="/app"
@@ -165,19 +160,18 @@ export default function HomePage() {
       </header>
 
       <main className="flex-1">
-        {/* Balanced 2-column hero — zero empty right side */}
+        {/* Balanced 2-column hero — clear, human, inviting */}
         <section className="relative overflow-hidden border-b border-white/10">
           <HeroAmbientCanvas />
           <div className="relative z-10 mx-auto max-w-[1160px] px-5 py-14 lg:py-20">
             <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
-              {/* Left: Value proposition & CTAs */}
               <div className="kivo-enter">
                 <h1 className="text-4xl font-semibold tracking-[-0.03em] text-white sm:text-[52px] sm:leading-[1.07] text-balance">
                   Learn. Discover. Understand.
                 </h1>
-                <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-[#b5c6d6]">
-                  An evidence-first AI intelligence platform combining four connected studios with a
-                  self-correcting Agentic RAG copilot grounded strictly in your private documents.
+                <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-[#b5c6d6] sm:text-lg">
+                  Turn your lectures, readings, papers, and spreadsheets into one calm workspace
+                  where AI teaches with proof — every answer links right back to the exact page.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -185,7 +179,7 @@ export default function HomePage() {
                     href="/app"
                     className="inline-flex items-center gap-2 rounded-[9px] bg-[#31b58d] px-5 py-2.5 text-sm font-semibold text-[#0b231d] hover:bg-[#3dc49b] transition-colors"
                   >
-                    Open workspace
+                    Start exploring free
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
@@ -193,80 +187,78 @@ export default function HomePage() {
                     className="inline-flex items-center gap-2 rounded-[9px] border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white hover:bg-white/[0.08] transition-colors"
                   >
                     <Sparkles className="h-4 w-4 text-[#c7ea63]" aria-hidden="true" />
-                    Launch Agentic AI
+                    Try Kivo AI
                   </Link>
                   <Link
                     href="/contact"
                     className="px-2 py-2 text-sm font-medium text-[#9fb3c6] hover:text-white transition-colors"
                   >
-                    Send feedback →
+                    Share feedback →
                   </Link>
                 </div>
 
-                {/* Real verified capability summary row */}
+                {/* Plain-English quick highlights */}
                 <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6 sm:grid-cols-4">
                   {[
-                    { value: "4", label: "Live Studios" },
-                    { value: "32", label: "RLS DB Tables" },
-                    { value: "4", label: "File Formats" },
-                    { value: "0", label: "Sign-up Needed" },
-                  ].map((stat) => (
-                    <div key={stat.label}>
-                      <dt className="text-[11px] text-[#8fa4b8]">{stat.label}</dt>
-                      <dd className="mt-0.5 text-xl font-semibold tabular-nums text-white">
-                        {stat.value}
-                      </dd>
+                    { value: "4 Studios", label: "Learn to Case" },
+                    { value: "Exact Page", label: "Source Citations" },
+                    { value: "Any File", label: "PDF · Docs · Slides · CSV" },
+                    { value: "No Sign-Up", label: "Try Instantly" },
+                  ].map((item) => (
+                    <div key={item.label}>
+                      <dt className="text-[11px] text-[#8fa4b8]">{item.label}</dt>
+                      <dd className="mt-0.5 text-base font-semibold text-white">{item.value}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
 
-              {/* Right: Live Architecture / Agentic RAG Snapshot Panel */}
+              {/* Right: Friendly study experience preview */}
               <div className="kivo-stagger-2 rounded-[14px] border border-white/15 bg-[#102033]/95 overflow-hidden">
                 <div className="flex items-center justify-between border-b border-white/10 bg-[#153d33]/55 px-4 py-2.5">
                   <div className="flex items-center gap-2 text-xs font-medium text-white">
                     <span className="kivo-pulse-dot inline-block h-2 w-2 rounded-full bg-[#c7ea63]" />
-                    <span>Kivo Agentic RAG Trace</span>
+                    <span>Kivo AI Study Assistant</span>
                   </div>
-                  <span className="text-[11px] text-[#a6e9d2]">Illustrative preview</span>
+                  <span className="text-[11px] text-[#a6e9d2]">Example preview</span>
                 </div>
 
-                <div className="p-4 space-y-4">
-                  <div className="rounded-[9px] border border-white/10 bg-[#14263b] px-3.5 py-2.5 text-xs text-[#d8e3ed]">
-                    “Summarize NPV from my uploaded PDF and calculate 150,000 × 1.12³.”
+                <div className="p-5 space-y-4">
+                  <div className="rounded-[10px] border border-white/10 bg-[#14263b] px-4 py-3 text-xs leading-relaxed text-[#e4ecf3]">
+                    “What does Net Present Value tell us, and when should a project be accepted?”
                   </div>
 
-                  <ol className="space-y-2">
-                    {agentPreviewSteps.map((s) => (
+                  <ul className="space-y-2">
+                    {exampleSteps.map((s) => (
                       <li
                         key={s.label}
-                        className="flex items-center justify-between gap-3 rounded-[8px] border border-white/[0.06] bg-white/[0.025] px-3 py-2 text-[11px]"
+                        className="flex items-center justify-between gap-3 rounded-[8px] border border-white/[0.06] bg-white/[0.025] px-3 py-2 text-xs"
                       >
-                        <div className="flex items-center gap-2 min-w-0">
+                        <div className="flex items-center gap-2.5 min-w-0">
                           <span
                             className="h-1.5 w-1.5 rounded-full shrink-0"
                             style={{ backgroundColor: s.color }}
                           />
-                          <code className="shrink-0 font-medium text-white">{s.label}</code>
-                          <span className="truncate text-[#93a7ba]">{s.detail}</span>
+                          <span className="font-medium text-white shrink-0">{s.label}</span>
                         </div>
-                        <span className="shrink-0 tabular-nums text-[#738a9f]">{s.ms}</span>
+                        <span className="truncate text-[11px] text-[#93a7ba]">{s.detail}</span>
                       </li>
                     ))}
-                  </ol>
+                  </ul>
 
-                  <div className="rounded-[9px] border border-[#31b58d]/35 bg-[#153d33]/35 p-3.5 text-xs leading-relaxed text-[#d8e3ed]">
+                  <div className="rounded-[10px] border border-[#31b58d]/35 bg-[#153d33]/35 p-4 text-xs leading-relaxed text-[#e4ecf3]">
                     <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[#73d7b5]">
                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Directly Supported · 100% Grounded</span>
+                      <span>Grounded in your own notes</span>
                     </div>
                     <p>
-                      NPV discounts future cash inflows minus initial investment{" "}
-                      <span className="rounded bg-[#31b58d]/25 px-1.5 py-0.5 font-mono text-[10px] text-[#a6e9d2]">
-                        [S1 · p. 1]
+                      NPV compares today&apos;s value of future cash inflows against the upfront
+                      cost{" "}
+                      <span className="rounded bg-[#31b58d]/25 px-1.5 py-0.5 text-[10px] font-medium text-[#a6e9d2]">
+                        Finance Ch. 4 · p. 12
                       </span>
-                      . Compounded value equals <strong className="text-[#d5f477]">210,739.2</strong>{" "}
-                      via AST-safe calc.
+                      . Before we check the rule, what do you think a positive number means for
+                      value created?
                     </p>
                   </div>
                 </div>
@@ -275,22 +267,23 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Four Live Studios — rich hairline 2x2 grid */}
+        {/* Four studios focused on real outcomes */}
         <section id="studios" className="mx-auto max-w-[1160px] px-5 py-16">
           <div className="flex flex-col justify-between gap-3 border-b border-white/10 pb-5 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-2xl font-semibold tracking-[-0.02em] text-white">
-                Four connected studios
+                One workspace. Four ways to think better.
               </h2>
               <p className="mt-1 text-sm text-[#9fb3c6]">
-                Every studio shares one private Knowledge Vault, Citation Resolver, and workspace core.
+                Whether you&apos;re studying for an exam, writing a paper, analyzing data, or solving
+                a case — everything stays connected in one private library.
               </p>
             </div>
             <Link
               href="/vault"
               className="text-[13px] font-medium text-[#73d7b5] hover:text-white transition-colors whitespace-nowrap"
             >
-              Open Knowledge Vault →
+              Upload your first file →
             </Link>
           </div>
 
@@ -340,27 +333,27 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Agentic RAG Pipeline */}
-        <section id="agentic-rag" className="border-y border-white/10 bg-[#102033]">
+        {/* Who it's for */}
+        <section id="who-its-for" className="border-y border-white/10 bg-[#102033]">
           <div className="mx-auto max-w-[1160px] px-5 py-16">
             <div className="max-w-2xl">
               <h2 className="text-2xl font-semibold tracking-[-0.02em] text-white">
-                How Kivo Agentic RAG stays accurate
+                Made for everyone who learns and builds knowledge
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-[#9fb3c6]">
-                Instead of a single-shot prompt, every query runs through a cyclic LangGraph
-                workflow with live Server-Sent Events streaming so you inspect every decision.
+                Designed to feel effortless on day one — whether you&apos;re preparing for finals,
+                guiding a classroom, or evaluating real-world data.
               </p>
             </div>
 
             <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {ragPipeline.map((step) => {
-                const Icon = step.icon;
+              {audiences.map((person) => {
+                const Icon = person.icon;
                 return (
-                  <div key={step.title}>
-                    <Icon className="h-5 w-5" style={{ color: step.color }} aria-hidden="true" />
-                    <h3 className="mt-3.5 text-sm font-semibold text-white">{step.title}</h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#9fb3c6]">{step.desc}</p>
+                  <div key={person.title}>
+                    <Icon className="h-5 w-5" style={{ color: person.color }} aria-hidden="true" />
+                    <h3 className="mt-3.5 text-sm font-semibold text-white">{person.title}</h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#9fb3c6]">{person.desc}</p>
                   </div>
                 );
               })}
@@ -368,65 +361,60 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Engineering Stack & Security */}
-        <section id="architecture" className="mx-auto max-w-[1160px] px-5 py-16">
+        {/* Why Kivo — Vision, Trust & Builder Note for Recruiters / Investors */}
+        <section id="why-kivo" className="mx-auto max-w-[1160px] px-5 py-16">
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] items-start">
             <div>
               <h2 className="text-2xl font-semibold tracking-[-0.02em] text-white">
-                Engineered for real reliability
+                Why Kivo is different from a generic chatbot
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#9fb3c6]">
-                Built as a modular monorepo with strict tenant isolation, safe AST math, local
-                open-source OCR, ClamAV scanning support, and redacted observability.
+              <p className="mt-3 text-sm leading-relaxed text-[#9fb3c6]">
+                Ordinary AI chats hand out unverified answers that are easy to forget and risky to
+                trust. Kivo keeps learning active, sources visible, and private knowledge strictly
+                yours.
               </p>
-              <div className="mt-6 flex flex-wrap gap-5 text-xs font-medium text-[#73d7b5]">
+              <p className="mt-4 text-xs leading-relaxed text-[#8fa4b8]">
+                Created and engineered end to end by{" "}
+                <strong className="font-medium text-[#e4ecf3]">Parth Ahuja</strong> as a live
+                full-stack intelligence platform — explore the app directly, read how privacy is
+                handled, or browse the source code.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-5 text-xs font-medium text-[#73d7b5]">
                 <Link href="/security" className="inline-flex items-center gap-1.5 hover:text-white">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                  Security overview
+                  Privacy &amp; safety
                 </Link>
                 <a
                   href="https://github.com/parth022002/kivo-intelligence-platform"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 hover:text-white"
+                  className="hover:text-white"
                 >
-                  <Cpu className="h-4 w-4" aria-hidden="true" />
-                  GitHub repository
+                  View source on GitHub →
                 </a>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2 text-[11px] text-[#b5c6d6]">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">
-                  <Lock className="h-3 w-3 text-[#73d7b5]" /> Private R2 Storage
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">
-                  <Database className="h-3 w-3 text-[#a6e9d2]" /> FORCE RLS Enforced
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1">
-                  <Calculator className="h-3 w-3 text-[#d5f477]" /> AST-Safe Tools
-                </span>
               </div>
             </div>
 
             <dl className="divide-y divide-white/10 border-y border-white/10">
-              {stackGroups.map((g) => (
-                <div key={g.label} className="grid gap-1 py-4 sm:grid-cols-[150px_1fr] sm:items-center">
-                  <dt className="text-xs font-medium text-[#8fa4b8]">{g.label}</dt>
-                  <dd className="text-sm text-[#e4ecf3]">{g.items}</dd>
+              {promises.map((p) => (
+                <div key={p.label} className="grid gap-1 py-4 sm:grid-cols-[190px_1fr] sm:items-baseline">
+                  <dt className="text-sm font-medium text-white">{p.label}</dt>
+                  <dd className="text-xs leading-relaxed text-[#9fb3c6] sm:text-sm">{p.detail}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        {/* Closing CTA */}
+        {/* Closing invitation */}
         <section className="border-t border-white/10 bg-[#102033]/60">
           <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-6 px-5 py-14 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-xl font-semibold tracking-[-0.02em] text-white sm:text-2xl">
-                Ready to explore KIVO?
+                Ready to see Kivo in action?
               </h2>
               <p className="mt-1 text-sm text-[#9fb3c6]">
-                No sign-up wall in POC mode — upload a document or click Ask Kivo AI in the corner.
+                Jump straight in — no account required. Upload a document or click Ask Kivo AI anytime.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
@@ -441,14 +429,14 @@ export default function HomePage() {
                 href="/contact"
                 className="inline-flex items-center gap-2 rounded-[9px] border border-white/15 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/[0.06] transition-colors"
               >
-                Share feedback
+                Contact Parth Ahuja
               </Link>
             </div>
           </div>
         </section>
       </main>
 
-      {/* Clean single-row footer */}
+      {/* Clean footer */}
       <footer className="border-t border-white/10 bg-[#102033]">
         <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 px-5 py-7 text-xs text-[#93a7ba] sm:flex-row sm:items-center">
           <p>
@@ -456,7 +444,7 @@ export default function HomePage() {
             <strong className="font-medium text-[#d8e3ed]">Parth Ahuja</strong>. All rights reserved.
           </p>
           <div className="flex flex-wrap gap-5 text-[#b5c6d6]">
-            <Link href="/assistant" className="hover:text-white transition-colors">Agentic AI</Link>
+            <Link href="/assistant" className="hover:text-white transition-colors">Ask AI</Link>
             <Link href="/contact" className="hover:text-white transition-colors">Contact</Link>
             <Link href="/security" className="hover:text-white transition-colors">Security</Link>
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy</Link>
