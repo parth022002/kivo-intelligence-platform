@@ -12,12 +12,11 @@ Last updated: 2026-12-20
 
 | # | Item | Status | Exact Action Required | Env Vars / Location |
 |---|---|---|---|---|
-| 1 | **Cloudflare R2 Token Needs `Object Read & Write`** | `OWNER ACTION REQUIRED` | Credentials are saved in `.env.local` and **authenticated cleanly** (`list_objects_v2` on `kivo` → `200 OK, count=0`), but **`PutObject` returned `AccessDenied`**. In Cloudflare Dashboard → **R2 → Manage R2 API Tokens**, edit the token (or create a new one) to grant **`Object Read & Write`** scoped to bucket **`kivo`** only. | `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY` |
-| 2 | **Disable Public `r2.dev` Access (SECURITY)** | `HIGH PRIORITY` | Public Development URL (`pub-*.r2.dev`) is currently enabled on `kivo`. Disable it in **R2 → `kivo` → Settings → Public Development URL** so private user files are never publicly readable. | Cloudflare R2 Dashboard |
-| 3 | **Cloudflare R2 CORS Policy** | `OWNER ACTION REQUIRED` | In Cloudflare R2 → bucket **`kivo`** → **Settings** → **CORS Policy**, paste the JSON rule allowing `PUT`, `GET`, and `HEAD` from `http://localhost:3000` (and your Vercel URL later). | Cloudflare R2 Dashboard |
-| 4 | **Rotate Keys Shared in Chat** | `OWNER ACTION REQUIRED` | Rotate the credentials pasted in chat in their dashboards and update `.env.local` + cloud env vars: **Cloudflare** API/R2 token, **Neon** `neondb_owner` password (https://console.neon.tech), **Groq** API key (https://console.groq.com/keys), **OpenRouter** API key (https://openrouter.ai/keys), **Upstash** Redis token (https://console.upstash.com), and **LangSmith** key (https://smith.langchain.com). | `.env.local` + cloud env vars |
-| 5 | **Reload & Authorize Upstash MCP** | `OWNER ACTION REQUIRED` | Reload Antigravity and complete the Upstash OAuth browser sign-in when prompted (leave read-only off if you want MCP to create/update resources). | Antigravity MCP (`upstash`) |
-| 6 | **LangSmith API Key Returns `403 Forbidden`** | `BLOCKED (403)` | Current key in `.env.local` returned HTTP `403 Forbidden` on both US (`api.smith.langchain.com`) and EU (`eu.api.smith.langchain.com`) endpoints (`/sessions`, `/workspaces`, `POST /runs`). `LANGSMITH_TRACING` is kept `false`. Create a fresh Personal API Key with Tracing enabled in https://smith.langchain.com (Settings → API Keys), save it to `.env.local`, and re-test. | `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true` |
+| 1 | **Disable Public `r2.dev` Access (SECURITY)** | `HIGH PRIORITY` | You shared `pub-*.r2.dev`, which means public read access is enabled on `kivo`. Disable it in **R2 → `kivo` → Settings → Public Development URL** so private user files are never publicly readable. | Cloudflare R2 Dashboard |
+| 2 | **Cloudflare R2 CORS Policy** *(for direct browser uploads)* | `OWNER ACTION REQUIRED` | In Cloudflare R2 → bucket **`kivo`** → **Settings** → **CORS Policy**, paste the JSON rule allowing `PUT`, `GET`, and `HEAD` from `http://localhost:3000` (and your Vercel URL later). | Cloudflare R2 Dashboard |
+| 3 | **Rotate Keys Shared in Chat** | `OWNER ACTION REQUIRED` | Rotate the credentials pasted in chat in their dashboards and update `.env.local` + cloud env vars: **Cloudflare** API/R2 token, **Neon** `neondb_owner` password (https://console.neon.tech), **Groq** API key (https://console.groq.com/keys), **OpenRouter** API key (https://openrouter.ai/keys), **Upstash** Redis token (https://console.upstash.com), and **LangSmith** key (https://smith.langchain.com). | `.env.local` + cloud env vars |
+| 4 | **Reload & Authorize Upstash MCP** | `OWNER ACTION REQUIRED` | Reload Antigravity and complete the Upstash OAuth browser sign-in when prompted (leave read-only off if you want MCP to create/update resources). | Antigravity MCP (`upstash`) |
+| 5 | **LangSmith API Key Returns `403 Forbidden`** | `BLOCKED (403)` | Current key in `.env.local` returned HTTP `403 Forbidden` on both US (`api.smith.langchain.com`) and EU (`eu.api.smith.langchain.com`) endpoints (`/sessions`, `/workspaces`, `POST /runs`). `LANGSMITH_TRACING` is kept `false`. Create a fresh Personal API Key with Tracing enabled in https://smith.langchain.com (Settings → API Keys), save it to `.env.local`, and re-test. | `LANGSMITH_API_KEY`, `LANGSMITH_TRACING=true` |
 
 ---
 
@@ -41,6 +40,5 @@ Last updated: 2026-12-20
 
 ## Secrets Reference (Names Only — Never Commit Values)
 
-- **Saved in `.env.local` (needs `Object Read & Write`):** `STORAGE_ACCESS_KEY_ID`, `STORAGE_SECRET_ACCESS_KEY`
 - **Needs valid key to enable tracing:** `LANGSMITH_API_KEY` (`LANGSMITH_TRACING=false` until fixed)
 - **Deployment-only new secret:** `JOB_SIGNING_SECRET` (generate with `openssl rand -hex 32`)
