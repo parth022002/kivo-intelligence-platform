@@ -79,6 +79,8 @@ class S3ObjectStorage:
             config=Config(
                 signature_version="s3v4",
                 s3={"addressing_style": addressing},
+                request_checksum_calculation="when_required",
+                response_checksum_validation="when_required",
             ),
         )
 

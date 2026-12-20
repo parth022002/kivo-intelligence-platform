@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from typing import Any, TypedDict
 
+from langchain_core.runnables import RunnableConfig
 from langgraph.graph import END, StateGraph
 
 from kivo_api.modules.ai.gateway import (
@@ -76,7 +77,7 @@ def _assemble_context_node(state: TutorGraphState) -> dict[str, Any]:
     return {"evidence_block": wrap_untrusted_evidence(tagged)}
 
 
-async def _generate_reply_node(state: TutorGraphState) -> dict[str, Any]:
+async def _generate_reply_node(state: TutorGraphState, config: RunnableConfig) -> dict[str, Any]:
     effective_mode = "DIRECT" if state["direct_answer_override"] else state["mode"]
     segments = state["retrieved_segments"]
 
@@ -93,7 +94,7 @@ async def _generate_reply_node(state: TutorGraphState) -> dict[str, Any]:
             "llm_response": None,
         }
 
-    # Honest fallback when OPENAI_API_KEY is not configured yet (never fabricate LLM output)
+    # Honest fallback when no live LLM provider (Groq/OpenRouter) is configured yet
     if not has_live_ai_provider():
         top = segments[0]
         preview = top.content[:320].strip()
@@ -121,7 +122,20 @@ async def _generate_reply_node(state: TutorGraphState) -> dict[str, Any]:
         "Respond strictly grounded in the evidence above and cite tags like [S1]."
     )
 
-    llm_resp = await safe_llm_call(system_prompt=system_prompt, user_prompt=user_prompt)
+    cfg_meta = dict((config or {}).get("metadata") or {})
+    llm_resp = await safe_llm_call(
+        system_prompt=system_prompt,
+        user_prompt=user_prompt,
+        task_type="tutor_turn",
+        run_name="kivo.learn.tutor_llm",
+        tags=[f"mode:{effective_mode}", f"depth:{state['depth']}"],
+        metadata={
+            "effective_mode": effective_mode,
+            "depth": state["depth"],
+            "evidence_segment_count": len(segments),
+            "workspace_hash": cfg_meta.get("workspace_hash"),
+        },
+    )
     if llm_resp is None:
         return {
             "response_text": "The AI provider is temporarily unavailable. Please retry in a moment.",

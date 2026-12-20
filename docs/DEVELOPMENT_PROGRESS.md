@@ -22,5 +22,5 @@ Last updated: 2026-12-20
 
 ## Remaining / Optional Items
 - **Phase 5 — Remaining Studios (`Research`, `Insight`, `Case`):** Staged as honest `Planned` pages per PDRD scope.
-- **Phase 6 — Production Hardening:** Playwright browser E2E, dedicated `kivo_app` (`NOBYPASSRLS`) Neon login role, Cloudflare R2 private bucket for binary originals, optional `OPENAI_API_KEY` for dense `pgvector` embeddings, ClamAV malware scan, Sentry/LangSmith (redacted), DPDP/CERT-In legal review.
+- **Phase 6 — Production Hardening:** Playwright browser E2E, dedicated `kivo_app` (`NOBYPASSRLS`) Neon login role, Cloudflare R2 private bucket API keys & CORS for binary originals, ClamAV malware scan, Sentry/LangSmith (redacted), DPDP/CERT-In legal review. Paid embedding/LLM keys (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`) removed per owner decision; free-tier Groq + OpenRouter + lexical FTS active.
 - **Phase 7 & 8 — Cloud Deployment & Live URL Verification:** Vercel (`apps/web`), container host for `apps/api` & `apps/worker`, and post-deploy browser QA.

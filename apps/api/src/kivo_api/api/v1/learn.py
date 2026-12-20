@@ -39,6 +39,7 @@ from kivo_api.models.learning import (
 )
 from kivo_api.models.sources import Source, SourceSegment
 from kivo_api.modules.ai.gateway import has_live_ai_provider, record_ai_run, safe_llm_call
+from kivo_api.modules.ai.observability import build_langchain_run_config
 from kivo_api.modules.audit.service import record_audit_event
 from kivo_api.modules.learn.heuristics import (
     AttemptSignal,
@@ -374,6 +375,10 @@ async def generate_topic_map(
                 'Return strictly a JSON array: [{"label":"...","description":"...","segment_ids":["..."]}].'
             ),
             user_prompt=f"Subject: {subj.title}\n\n<untrusted_source_evidence>\n{sample}\n</untrusted_source_evidence>",
+            task_type="topic_map_generate",
+            run_name="kivo.learn.topic_map_generate",
+            workspace_id=subj.workspace_id,
+            metadata={"subject_id": str(subj.id), "segment_sample_count": min(len(segs), 20)},
         )
         if resp is not None:
             try:
@@ -766,7 +771,7 @@ async def tutor_turn(
         )
     )
 
-    # Run LangGraph workflow
+    # Run LangGraph workflow with redacted LangSmith run config
     result_state = await tutor_graph.ainvoke(
         {
             "question": body.message,
@@ -782,7 +787,18 @@ async def tutor_turn(
             "evidence_status": "UNVERIFIED",
             "next_action": "WAIT_FOR_ATTEMPT",
             "llm_response": None,
-        }
+        },
+        config=build_langchain_run_config(
+            run_name="kivo.learn.tutor_graph",
+            task_type="tutor_turn",
+            workspace_id=subj.workspace_id,
+            tags=[f"mode:{body.mode}", f"depth:{body.depth}"],
+            metadata={
+                "subject_id": str(subj.id),
+                "direct_override": body.direct_answer_override,
+                "retrieved_count": len(retrieved),
+            },
+        ),
     )
 
     ai_run_id: UUID | None = None
@@ -903,6 +919,10 @@ async def generate_practice_questions(
             'Return JSON array: [{"question_type":"recall|short_answer|mcq","prompt":"...","expected_answer":"...","rationale":"...","tags":["S1"]}].'
         ),
         user_prompt=f"<untrusted_source_evidence>\n{evidence}\n</untrusted_source_evidence>",
+        task_type="practice_generate",
+        run_name="kivo.learn.practice_generate",
+        workspace_id=subj.workspace_id,
+        metadata={"subject_id": str(subj.id), "requested_count": body.count, "retrieved_count": len(retrieved)},
     )
     if resp is None:
         raise KivoError("AI_UNAVAILABLE", "AI provider unavailable.", status.HTTP_503_SERVICE_UNAVAILABLE, retryable=True)

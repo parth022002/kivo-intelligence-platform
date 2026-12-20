@@ -65,7 +65,7 @@ class Settings(BaseSettings):
     max_archive_expansion_ratio: int = 10
     ocr_enabled: bool = False
 
-    # AI Gateway (Provider-Neutral: Groq primary, OpenRouter fallback, OpenAI optional)
+    # AI Gateway (Free-tier / Provider-Neutral: Groq primary, OpenRouter fallback)
     ai_provider_default: str = "groq"
     ai_model_default: str = "openai/gpt-oss-120b"
     ai_model_fast: str = "openai/gpt-oss-20b"
@@ -75,17 +75,17 @@ class Settings(BaseSettings):
     ai_request_timeout_seconds: int = 45
     groq_api_key: str | None = None
     openrouter_api_key: str | None = None
-    openai_api_key: str | None = None
-    gemini_api_key: str | None = None
-    anthropic_api_key: str | None = None
 
-    # Embeddings
-    embedding_provider: str = "openai"
-    embedding_model: str = "text-embedding-3-small"
+    # Embeddings (lexical retrieval active by default; no paid embedding key required)
+    embedding_provider: str = "none"
+    embedding_model: str = "none"
     embedding_dimension: int = 1536
 
-    # Observability (redacted by default)
+    # Observability (LangSmith redacted & fail-closed OFF by default)
     langsmith_tracing: bool = False
+    langsmith_endpoint: str = "https://api.smith.langchain.com"
+    langsmith_api_key: str | None = None
+    langsmith_project: str = "kivo-dev"
     langsmith_redact_content: bool = True
     sentry_dsn: str | None = None
     sentry_environment: str = "local"

@@ -7,8 +7,10 @@ from kivo_api.api.v1 import evidence, exports, health, learn, sources, users, wo
 from kivo_api.core.config import settings
 from kivo_api.core.errors import register_exception_handlers
 from kivo_api.core.logging import configure_logging, correlation_id_var, logger
+from kivo_api.modules.ai.observability import configure_langsmith_env
 
 configure_logging(settings.log_level)
+configure_langsmith_env()
 
 app = FastAPI(
     title="KIVO Intelligence Platform API",

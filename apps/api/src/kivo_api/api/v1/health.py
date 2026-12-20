@@ -4,6 +4,7 @@ from sqlalchemy import text
 from kivo_api.core.config import settings
 from kivo_api.core.database import engine
 from kivo_api.modules.ai.gateway import has_live_ai_provider
+from kivo_api.modules.ai.observability import langsmith_status_summary
 
 router = APIRouter(tags=["health"])
 
@@ -17,6 +18,7 @@ async def health() -> dict[str, object]:
         "auth_mode": settings.auth_mode,
         "ai_provider": settings.ai_provider_default,
         "ai_configured": has_live_ai_provider(),
+        "langsmith": langsmith_status_summary(),
         "auth_configured": (
             True
             if settings.auth_mode.lower() == "poc"

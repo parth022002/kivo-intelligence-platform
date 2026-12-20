@@ -8,5 +8,5 @@
 | `docker info` fails to connect | Docker Desktop is stopped | Start Docker Desktop, then run `docker compose -f infra/docker-compose.yml up -d`. |
 | `400 LOW_TEXT_LAYER_NEEDS_OCR` / `partial` status | PDF page has <40 selectable chars (scanned image) | Expected in R1 (`OCR_ENABLED=false`). Upload text-layer PDF or export searchable PDF. |
 | `pnpm install` very slow or stalls on Windows | OneDrive syncing `node_modules` | Pause OneDrive sync temporarily or move project folder out of OneDrive if needed. |
-| Tutor returns `EVIDENCE_EXCERPT` instead of full answer | `OPENAI_API_KEY` not configured | Add spend-capped `OPENAI_API_KEY` to `.env` to enable live LangChain/LangGraph tutoring. |
+| Tutor returns `EVIDENCE_EXCERPT` instead of full answer | No live LLM key configured | Add free-tier `GROQ_API_KEY` or `OPENROUTER_API_KEY` to `.env.local` to enable live LangChain/LangGraph tutoring. |
 | `pytest` returns `ModuleNotFoundError: tests` | Missing `__init__.py` | Import fixtures via `from conftest import ...` (already fixed). |

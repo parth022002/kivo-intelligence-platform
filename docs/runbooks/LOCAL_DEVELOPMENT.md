@@ -6,7 +6,7 @@
 - Docker Desktop (for local PostgreSQL 16 + pgvector, Redis 7, MinIO)
 
 ## 2. Environment Files
-Copy `.env.example` to `.env` (root / `apps/api`) and `apps/web/.env.local`. Fill in your Clerk dev keys and `OPENAI_API_KEY` when ready.
+Copy `.env.example` to `.env.local` (root) and `apps/web/.env.local`. Fill in your free-tier `GROQ_API_KEY` / `OPENROUTER_API_KEY` and Neon / Upstash settings (no Clerk or paid API keys required in POC mode).
 
 ## 3. Start Local Infrastructure
 ```powershell

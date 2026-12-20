@@ -1,9 +1,8 @@
 """Provider-neutral AI gateway using LangChain (ADR-0003, KSS-044..KSS-052).
 
-Supports OpenAI-compatible providers seamlessly:
+Supports OpenAI-compatible free-tier providers seamlessly:
 - Groq (default primary — fast, low-latency)
 - OpenRouter (automatic fallback when configured)
-- OpenAI (optional)
 Plus deterministic test doubles via `set_llm_provider_override(...)`.
 
 Enforces:
@@ -26,17 +25,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from kivo_api.core.config import settings
 from kivo_api.core.logging import correlation_id_var, logger
 from kivo_api.models.platform import AiRun
+from kivo_api.modules.ai.observability import build_langchain_run_config
 
 PROVIDER_ENDPOINTS: dict[str, str] = {
     "groq": "https://api.groq.com/openai/v1",
     "openrouter": "https://openrouter.ai/api/v1",
-    "openai": "https://api.openai.com/v1",
 }
 
 PROVIDER_DEFAULT_MODELS: dict[str, str] = {
     "groq": "openai/gpt-oss-120b",
     "openrouter": "openai/gpt-4o-mini",
-    "openai": "gpt-4o-mini",
 }
 
 # Approximate USD per 1M tokens (input, output)
@@ -45,10 +43,6 @@ MODEL_PRICING_USD_PER_1M: dict[str, tuple[float, float]] = {
     "openai/gpt-oss-20b": (0.075, 0.30),
     "qwen/qwen3.8-27b": (0.20, 0.60),
     "openai/gpt-4o-mini": (0.15, 0.60),
-    "gpt-4o-mini": (0.15, 0.60),
-    "gpt-4o": (2.50, 10.00),
-    "text-embedding-3-small": (0.02, 0.0),
-    "text-embedding-3-large": (0.13, 0.0),
 }
 
 SYSTEM_INJECTION_BOUNDARY = (
@@ -124,6 +118,7 @@ class OpenAICompatibleLangChainProvider:
         user_prompt: str,
         model_id: str | None = None,
         temperature: float = 0.2,
+        run_config: dict[str, Any] | None = None,
     ) -> LLMResponse:
         from langchain_openai import ChatOpenAI
 
@@ -137,9 +132,20 @@ class OpenAICompatibleLangChainProvider:
             max_retries=1,
             default_headers=self._extra_headers or None,
         )
+        invoke_config = dict(run_config) if run_config else build_langchain_run_config(
+            run_name=f"kivo.llm.{self._provider_name}",
+            task_type="llm_call",
+            tags=[f"provider:{self._provider_name}", f"model:{chosen_model}"],
+        )
+        meta = dict(invoke_config.get("metadata") or {})
+        meta["provider"] = self._provider_name
+        meta["model_id"] = chosen_model
+        invoke_config["metadata"] = meta
+
         t0 = time.monotonic()
         result = await llm.ainvoke(
-            [SystemMessage(content=system_prompt), HumanMessage(content=user_prompt)]
+            [SystemMessage(content=system_prompt), HumanMessage(content=user_prompt)],
+            config=invoke_config,
         )
         latency_ms = int((time.monotonic() - t0) * 1000)
         usage = getattr(result, "usage_metadata", None) or {}
@@ -177,13 +183,6 @@ def _build_provider(name: str | None) -> OpenAICompatibleLangChainProvider | Non
                 "X-Title": "KIVO Intelligence Platform",
             },
         )
-    if key_name == "openai" and settings.openai_api_key:
-        return OpenAICompatibleLangChainProvider(
-            provider_name="openai",
-            api_key=settings.openai_api_key,
-            base_url=PROVIDER_ENDPOINTS["openai"],
-            default_model=PROVIDER_DEFAULT_MODELS["openai"],
-        )
     return None
 
 
@@ -199,7 +198,7 @@ def get_llm_provider() -> LLMProviderProtocol | None:
     if _provider_override is not None:
         return _provider_override
     # Try configured default first, then fallback order
-    for candidate in (settings.ai_provider_default, settings.ai_provider_fallback, "groq", "openrouter", "openai"):
+    for candidate in (settings.ai_provider_default, settings.ai_provider_fallback, "groq", "openrouter"):
         prov = _build_provider(candidate)
         if prov is not None:
             return prov
@@ -210,7 +209,7 @@ def get_fallback_provider() -> LLMProviderProtocol | None:
     if _provider_override is not None:
         return None
     primary_name = (settings.ai_provider_default or "").lower()
-    for candidate in (settings.ai_provider_fallback, "openrouter", "groq", "openai"):
+    for candidate in (settings.ai_provider_fallback, "openrouter", "groq"):
         if candidate and candidate.lower() != primary_name:
             prov = _build_provider(candidate)
             if prov is not None:
@@ -272,12 +271,32 @@ async def safe_llm_call(
     user_prompt: str,
     model_id: str | None = None,
     temperature: float = 0.2,
+    task_type: str = "llm_call",
+    run_name: str | None = None,
+    workspace_id: UUID | None = None,
+    tags: list[str] | None = None,
+    metadata: dict[str, Any] | None = None,
 ) -> LLMResponse | None:
     provider = get_llm_provider()
     if provider is None:
         return None
     full_system = f"{SYSTEM_INJECTION_BOUNDARY}\n\n{system_prompt}"
+    run_config = build_langchain_run_config(
+        run_name=run_name or f"kivo.{task_type}",
+        task_type=task_type,
+        workspace_id=workspace_id,
+        tags=tags,
+        metadata=metadata,
+    )
     try:
+        if isinstance(provider, OpenAICompatibleLangChainProvider):
+            return await provider.generate(
+                system_prompt=full_system,
+                user_prompt=user_prompt,
+                model_id=model_id,
+                temperature=temperature,
+                run_config=run_config,
+            )
         return await provider.generate(
             system_prompt=full_system,
             user_prompt=user_prompt,
@@ -289,7 +308,22 @@ async def safe_llm_call(
         fallback = get_fallback_provider()
         if fallback is None:
             return None
+        fb_config = build_langchain_run_config(
+            run_name=f"{run_name or f'kivo.{task_type}'}.fallback",
+            task_type=task_type,
+            workspace_id=workspace_id,
+            tags=[*(tags or []), "fallback:true"],
+            metadata={**(metadata or {}), "fallback": True},
+        )
         try:
+            if isinstance(fallback, OpenAICompatibleLangChainProvider):
+                return await fallback.generate(
+                    system_prompt=full_system,
+                    user_prompt=user_prompt,
+                    model_id=None,
+                    temperature=temperature,
+                    run_config=fb_config,
+                )
             return await fallback.generate(
                 system_prompt=full_system,
                 user_prompt=user_prompt,
