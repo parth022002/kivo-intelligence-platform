@@ -1,4 +1,9 @@
-import { type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode } from "react";
+import {
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type TextareaHTMLAttributes,
+} from "react";
 import { AlertTriangle, CheckCircle2, Clock, HelpCircle, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -48,6 +53,21 @@ export function Input({
 }: InputHTMLAttributes<HTMLInputElement>) {
   return (
     <input
+      className={cn(
+        "w-full rounded-[10px] border border-[var(--kivo-border-strong)] bg-[var(--kivo-surface-alt)] px-3.5 py-2 text-sm text-[var(--kivo-text)] placeholder:text-[var(--kivo-text-muted)] transition-colors",
+        className
+      )}
+      {...props}
+    />
+  );
+}
+
+export function Textarea({
+  className,
+  ...props
+}: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return (
+    <textarea
       className={cn(
         "w-full rounded-[10px] border border-[var(--kivo-border-strong)] bg-[var(--kivo-surface-alt)] px-3.5 py-2 text-sm text-[var(--kivo-text)] placeholder:text-[var(--kivo-text-muted)] transition-colors",
         className

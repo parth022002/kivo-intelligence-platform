@@ -16,10 +16,36 @@ from typing import Any
 
 from kivo_api.core.config import settings
 
-PARSER_VERSION = "kivo-parser-v1.0"
+PARSER_VERSION = "kivo-parser-v1.1"
 MIN_PAGE_TEXT_CHARS = 40
+MIN_OCR_TEXT_CHARS = 10
 TARGET_CHUNK_CHARS = 900
 OVERLAP_CHARS = 120
+OCR_RENDER_DPI = 200
+
+_ocr_engine: Any = None
+
+
+def _get_ocr_engine() -> Any:
+    """Lazily initialize the local open-source RapidOCR ONNX engine."""
+    global _ocr_engine
+    if _ocr_engine is None:
+        from rapidocr_onnxruntime import RapidOCR
+
+        _ocr_engine = RapidOCR()
+    return _ocr_engine
+
+
+def _ocr_pdf_page(page: Any) -> str:
+    """Render a scanned/image-only PDF page and extract text locally via RapidOCR."""
+    pixmap = page.get_pixmap(dpi=OCR_RENDER_DPI)
+    img_bytes = pixmap.tobytes("png")
+    engine = _get_ocr_engine()
+    result, _elapsed = engine(img_bytes)
+    if not result:
+        return ""
+    lines = [str(item[1]).strip() for item in result if len(item) >= 2 and str(item[1]).strip()]
+    return "\n".join(lines).strip()
 
 
 @dataclass
@@ -124,14 +150,42 @@ def parse_pdf_bytes(data: bytes) -> ParseResult:
             page_num = page_idx + 1
             raw_text = page.get_text("text") or ""
             stripped = raw_text.strip()
+            used_ocr = False
 
-            if len(stripped) < MIN_PAGE_TEXT_CHARS:
+            if len(stripped) < MIN_PAGE_TEXT_CHARS and settings.ocr_enabled:
+                try:
+                    ocr_text = _ocr_pdf_page(page)
+                except Exception as exc:
+                    warnings.append(
+                        {
+                            "code": "OCR_FAILED",
+                            "page": page_num,
+                            "message": f"OCR failed on page {page_num} ({type(exc).__name__}).",
+                        }
+                    )
+                    ocr_text = ""
+                if len(ocr_text) >= MIN_OCR_TEXT_CHARS:
+                    stripped = ocr_text
+                    used_ocr = True
+                    warnings.append(
+                        {
+                            "code": "OCR_APPLIED",
+                            "page": page_num,
+                            "message": f"Page {page_num} had little selectable text; text was extracted via local RapidOCR (verify numbers/terms).",
+                        }
+                    )
+
+            if not used_ocr and len(stripped) < MIN_PAGE_TEXT_CHARS:
                 low_text_pages += 1
                 warnings.append(
                     {
                         "code": "LOW_TEXT_LAYER_NEEDS_OCR",
                         "page": page_num,
-                        "message": f"Page {page_num} contains little or no selectable text. OCR is disabled in Release 1.",
+                        "message": (
+                            f"Page {page_num} contains little or no readable text even after OCR."
+                            if settings.ocr_enabled
+                            else f"Page {page_num} contains little or no selectable text. OCR is disabled."
+                        ),
                     }
                 )
                 if not stripped:
@@ -139,7 +193,12 @@ def parse_pdf_bytes(data: bytes) -> ParseResult:
 
             for c_start, c_end, chunk_text in _split_long_text(stripped):
                 ordinal += 1
-                page_quality = 1.0 if len(stripped) >= MIN_PAGE_TEXT_CHARS else 0.35
+                if used_ocr:
+                    page_quality = 0.80
+                elif len(stripped) >= MIN_PAGE_TEXT_CHARS:
+                    page_quality = 1.0
+                else:
+                    page_quality = 0.35
                 segments.append(
                     ExtractedSegment(
                         ordinal=ordinal,
@@ -149,6 +208,7 @@ def parse_pdf_bytes(data: bytes) -> ParseResult:
                         char_start=c_start,
                         char_end=c_end,
                         extraction_quality=page_quality,
+                        metadata={"ocr": True} if used_ocr else {},
                     )
                 )
 

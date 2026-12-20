@@ -63,7 +63,14 @@ class Settings(BaseSettings):
     max_concurrent_jobs_per_workspace: int = 3
     max_archive_uncompressed_bytes: int = 104_857_600  # 100 MB
     max_archive_expansion_ratio: int = 10
-    ocr_enabled: bool = False
+    ocr_enabled: bool = True
+
+    # Malware Scanning (open-source ClamAV clamd TCP INSTREAM)
+    clamav_enabled: bool = False
+    clamav_host: str = "localhost"
+    clamav_port: int = 3310
+    clamav_timeout_seconds: int = 10
+    clamav_fail_closed: bool = False
 
     # AI Gateway (Free-tier / Provider-Neutral: Groq primary, OpenRouter fallback)
     ai_provider_default: str = "groq"

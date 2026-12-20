@@ -41,10 +41,10 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/app", icon: Home, section: "platform" },
   { label: "Workspaces", href: "/workspaces", icon: FolderKanban, section: "platform" },
   { label: "Knowledge Vault", href: "/vault", icon: Library, section: "platform" },
-  { label: "Learn", href: "/learn", icon: BookOpen, badge: "R1", accent: "#31b58d", section: "studios" },
-  { label: "Research", href: "/research", icon: Compass, badge: "Planned", accent: "#a6e9d2", section: "studios" },
-  { label: "Insight", href: "/insight", icon: LineChart, badge: "Planned", accent: "#d5f477", section: "studios" },
-  { label: "Case", href: "/case", icon: Briefcase, badge: "Planned", accent: "#6dceaa", section: "studios" },
+  { label: "Learn", href: "/learn", icon: BookOpen, badge: "Live", accent: "#31b58d", section: "studios" },
+  { label: "Research", href: "/research", icon: Compass, badge: "Live", accent: "#a6e9d2", section: "studios" },
+  { label: "Insight", href: "/insight", icon: LineChart, badge: "Live", accent: "#d5f477", section: "studios" },
+  { label: "Case", href: "/case", icon: Briefcase, badge: "Live", accent: "#6dceaa", section: "studios" },
 ];
 
 export function AppShell({
@@ -143,7 +143,18 @@ export function AppShell({
                   {!collapsed && <span className="truncate">{item.label}</span>}
                 </span>
                 {!collapsed && item.badge && (
-                  <Badge tone={item.badge === "R1" ? "learn" : "neutral"} className="text-[10px] px-1.5 py-0">
+                  <Badge
+                    tone={
+                      item.href === "/research"
+                        ? "research"
+                        : item.href === "/insight"
+                        ? "insight"
+                        : item.href === "/case"
+                        ? "case"
+                        : "learn"
+                    }
+                    className="text-[10px] px-1.5 py-0"
+                  >
                     {item.badge}
                   </Badge>
                 )}

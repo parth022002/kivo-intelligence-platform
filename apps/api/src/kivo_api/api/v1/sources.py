@@ -21,6 +21,7 @@ from kivo_api.models.platform import DeletionRequest, DeletionTombstone
 from kivo_api.models.sources import IngestionJob, Source, SourceSegment, SourceVersion
 from kivo_api.modules.audit.service import record_audit_event
 from kivo_api.modules.retrieval.service import retrieve_authorized_segments
+from kivo_api.modules.sources.malware import scan_bytes_for_malware
 from kivo_api.modules.sources.parsers import DocumentParseError, parse_document
 from kivo_api.modules.sources.validators import (
     UploadValidationError,
@@ -326,6 +327,31 @@ async def direct_upload_and_parse(
         validate_file_content(data=raw_bytes, source_type=validated.source_type)
     except UploadValidationError as exc:
         raise KivoError(exc.code, exc.message, status.HTTP_400_BAD_REQUEST) from exc
+
+    scan = await scan_bytes_for_malware(raw_bytes)
+    if scan.status == "INFECTED":
+        await record_audit_event(
+            session,
+            workspace_id=workspace_id,
+            actor_user_id=user.user_id,
+            action="source.malware_blocked",
+            resource_type="source",
+            outcome="blocked",
+            metadata={"signature": scan.signature or "unknown"},
+        )
+        await session.commit()
+        raise KivoError(
+            "MALWARE_DETECTED",
+            "Upload blocked because a malware signature was detected.",
+            status.HTTP_400_BAD_REQUEST,
+        )
+    if scan.status == "UNAVAILABLE" and settings.clamav_fail_closed:
+        raise KivoError(
+            "MALWARE_SCAN_UNAVAILABLE",
+            "Upload temporarily unavailable because malware scanning is offline.",
+            status.HTTP_503_SERVICE_UNAVAILABLE,
+            retryable=True,
+        )
 
     sha = compute_sha256(raw_bytes)
     src = Source(

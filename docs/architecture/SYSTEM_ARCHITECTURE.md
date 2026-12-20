@@ -10,5 +10,4 @@ This documents the **actually implemented** Release 1 architecture in `KIVO Code
 - **AI & Orchestration:** Provider-neutral free-tier LangChain gateway (**Groq** `openai/gpt-oss-120b` primary, **OpenRouter** `openai/gpt-4o-mini` fallback; paid-only keys removed), lexical PostgreSQL FTS retrieval, LangGraph stateful tutor workflow (`assemble_context` → `generate_reply` → `verify_citations`), privacy-redacted LangSmith observability (`observability.py`, fail-closed OFF unless key valid), server-issued Citation Resolver (`[S1]` tags only), prompt-injection `<untrusted_source_evidence>` boundary, deterministic learning heuristics & UTC spaced-review scheduler.
 
 ## Studio Release Status
-- **Active (Release 1):** Home, Workspaces, Knowledge Vault, Evidence Intelligence, Kivo Learn Studio, Exports (PDF/DOCX), Settings & Privacy.
-- **Staged / Planned (Honest Preview Routes):** Kivo Research (Phase 5/6), Kivo Insight (Phase 5/6), Kivo Case (Phase 7).
+- **Active (Live):** Home, Workspaces, Knowledge Vault (with local RapidOCR for scanned PDFs), Evidence Intelligence, Kivo Learn Studio, **Kivo Research Studio**, **Kivo Insight Studio**, **Kivo Case Studio**, Exports (PDF/DOCX), Settings & Privacy.

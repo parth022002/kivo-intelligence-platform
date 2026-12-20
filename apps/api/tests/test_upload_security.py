@@ -137,3 +137,33 @@ def test_parsers_extract_coordinates_and_flag_scanned_pages() -> None:
     assert pptx_res.status == "ready"
     assert pptx_res.segments[0].slide_number == 1
     assert "Speaker notes" in pptx_res.segments[0].content
+
+
+def test_scanned_image_only_pdf_uses_local_ocr() -> None:
+    from PIL import Image, ImageDraw, ImageFont
+
+    img = Image.new("RGB", (1400, 320), color="white")
+    draw = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype("arial.ttf", 48)
+    except OSError:
+        font = ImageFont.load_default()
+    draw.text((40, 110), "KIVO OCR TEST: Discounted cash flow value", fill="black", font=font)
+    img_buf = io.BytesIO()
+    img.save(img_buf, format="PNG")
+
+    doc = fitz.open()
+    page = doc.new_page(width=700, height=200)
+    page.insert_image(page.rect, stream=img_buf.getvalue())
+    assert page.get_text("text").strip() == ""  # confirm zero text layer
+    scanned_pdf = doc.tobytes()
+    doc.close()
+
+    res = parse_document(data=scanned_pdf, source_type="pdf")
+    assert res.status == "ready"
+    assert res.page_count == 1
+    assert any(w["code"] == "OCR_APPLIED" for w in res.warnings)
+    combined = " ".join(s.content for s in res.segments).lower()
+    assert "discounted" in combined or "cash" in combined
+    assert res.segments[0].metadata.get("ocr") is True
+    assert res.segments[0].extraction_quality == 0.80

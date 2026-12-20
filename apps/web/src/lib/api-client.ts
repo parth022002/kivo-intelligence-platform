@@ -154,3 +154,93 @@ export interface DueReviewDto {
   status: string;
   scheduler_rule_version: string;
 }
+
+export interface StudioArtifactDto<T = Record<string, unknown>> {
+  id: string;
+  workspace_id: string;
+  artifact_type: "research_brief" | "insight_analysis" | "case_memo" | string;
+  title: string;
+  content_markdown: string;
+  source_ids: string[];
+  is_ai_assisted: boolean;
+  metadata: T;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ResearchMatrixRow {
+  source_tag: string;
+  source_title: string;
+  location_label: string;
+  segment_id: string;
+  finding: string;
+  caveat: string;
+}
+
+export interface ResearchBriefMeta {
+  question: string;
+  population?: string | null;
+  criteria?: string | null;
+  evidence_status: string;
+  summary: string;
+  agreement: string[];
+  contradictions: string[];
+  evidence_gaps: string[];
+  matrix_rows: ResearchMatrixRow[];
+  citations: CitationDto[];
+  invalid_citation_tags_stripped: string[];
+}
+
+export interface InsightColumnProfile {
+  name: string;
+  type: "numeric" | "text" | "date" | "mixed";
+  non_null: number;
+  missing_count: number;
+  missing_pct: number;
+  unique_count: number;
+  min: number | null;
+  max: number | null;
+  mean: number | null;
+  median: number | null;
+  outliers: number;
+  top_values: Array<{ value: string; count: number }>;
+}
+
+export interface InsightAnalysisMeta {
+  filename: string;
+  row_count: number;
+  column_count: number;
+  duplicate_rows: number;
+  missing_pct: number;
+  truncated: boolean;
+  columns: InsightColumnProfile[];
+  caveats: string[];
+  preview_rows: Array<Record<string, string>>;
+  ai_summary: string;
+}
+
+export interface CaseScenarioResult {
+  name: string;
+  revenue: number;
+  cost: number;
+  net_value: number;
+  margin_pct: number | null;
+  probability: number;
+}
+
+export interface CaseMemoMeta {
+  problem_statement: string;
+  framework: string;
+  framework_rationale: string;
+  unit_label: string;
+  assumptions: string[];
+  scenarios: CaseScenarioResult[];
+  expected_value: number | null;
+  issue_tree: string[];
+  blind_spots: string[];
+  tradeoffs: string[];
+  recommendation: string;
+  evidence_status: string;
+  citations: CitationDto[];
+  invalid_citation_tags_stripped: string[];
+}
