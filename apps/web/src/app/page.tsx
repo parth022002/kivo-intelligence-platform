@@ -284,7 +284,7 @@ export default function HomePage() {
           <div className="flex items-center gap-4">
             <KivoLogoLockup variant="on-dark" showDescriptor={false} compact />
             <div className="text-xs text-[#93a7ba]">
-              <p className="font-medium text-[#c1cfdc]">Kivo Intelligence Platform · Release 1 (Learn)</p>
+              <p className="font-medium text-[#c1cfdc]">Kivo Intelligence Platform · Learn · Research · Insight · Case</p>
               <p className="mt-0.5 flex items-center gap-1.5">
                 <Layers className="h-3.5 w-3.5 text-[#31b58d]" aria-hidden="true" />
                 Learn. Discover. Understand.
@@ -294,7 +294,9 @@ export default function HomePage() {
           <div className="flex flex-wrap gap-5 text-xs text-[#c1cfdc]">
             <Link href="/learn" className="hover:text-white">Learn Studio</Link>
             <Link href="/vault" className="hover:text-white">Knowledge Vault</Link>
-            <Link href="/security" className="hover:text-white">Security & Privacy</Link>
+            <Link href="/security" className="hover:text-white">Security</Link>
+            <Link href="/privacy" className="hover:text-white">Privacy</Link>
+            <Link href="/terms" className="hover:text-white">Terms</Link>
             <Link href="/settings" className="hover:text-white">Settings</Link>
           </div>
         </div>

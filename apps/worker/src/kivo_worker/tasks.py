@@ -14,14 +14,16 @@ from typing import Any
 from uuid import UUID
 
 from celery import shared_task
-from sqlalchemy import select
-
-from kivo_api.core.database import AsyncSessionLocal, set_rls_context
+from kivo_api.core.database import AsyncSessionLocal, engine, set_rls_context
 from kivo_api.core.queue import verify_job_payload
 from kivo_api.core.storage import get_storage
 from kivo_api.models.sources import IngestionJob, Source, SourceSegment, SourceVersion
 from kivo_api.modules.sources.parsers import DocumentParseError, parse_document
-from kivo_api.modules.sources.validators import UploadValidationError, validate_file_content
+from kivo_api.modules.sources.validators import (
+    UploadValidationError,
+    validate_file_content,
+)
+from sqlalchemy import select
 
 
 async def _run_ingestion_job(job_id: UUID) -> dict[str, Any]:
@@ -113,8 +115,16 @@ async def _run_ingestion_job(job_id: UUID) -> dict[str, Any]:
             return {"status": "FAILED", "error_code": code, "job_id": str(job_id)}
 
 
+async def _run_ingestion_job_and_cleanup(job_id: UUID) -> dict[str, Any]:
+    try:
+        return await _run_ingestion_job(job_id)
+    finally:
+        # Avoid reusing pooled asyncpg connections across separate asyncio.run() loops
+        await engine.dispose()
+
+
 @shared_task(name="kivo.ingestion.process_knowledge_item", bind=True, max_retries=3)
 def process_knowledge_item(self, signed_envelope: dict[str, Any]) -> dict[str, Any]:
     payload = verify_job_payload(signed_envelope)
     job_id = UUID(str(payload["job_id"]))
-    return asyncio.run(_run_ingestion_job(job_id))
+    return asyncio.run(_run_ingestion_job_and_cleanup(job_id))
