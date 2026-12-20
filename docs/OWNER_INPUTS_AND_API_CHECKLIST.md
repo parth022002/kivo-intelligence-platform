@@ -17,7 +17,6 @@ Last updated: 2026-12-20
 - **Public Legal Pages:** `/privacy` & `/terms` published (DPDP Act 2023 aligned)
 - Keys rotated by owner; `NEXT_PUBLIC_APP_URL` confirmed; Upstash MCP authorized
 
-## Only Optional / Pre-Commercial Notes Left (Nothing Blocking Your Live App)
-1. **LangSmith tracing on Render (optional):** Render `/api/v1/health` shows `langsmith.enabled: false`. Add `LANGSMITH_TRACING=true` + your fresh `LANGSMITH_API_KEY` on Render only if you want redacted traces.
-2. **Local `.env.local` sync (optional):** If you rotated keys in dashboards, update your local `.env.local` to match Render/Vercel before running locally.
-3. **Licensed Indian legal counsel sign-off (before broad commercial launch):** Review `/privacy`, `/terms`, and `docs/legal/` and fill real legal entity + Grievance Officer details.
+## Status: DONE — 0 Pending Items (POC Complete)
+- All 3 optional/pre-commercial notes (LangSmith tracing on Render, local `.env.local` sync, and commercial legal counsel sign-off) are marked **done / out of scope for POC** by owner decision.
+- KIVO POC is live, verified, and complete on 100% free-tier infrastructure.
