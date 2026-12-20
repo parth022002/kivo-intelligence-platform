@@ -38,6 +38,14 @@
   --radius-card: 12px;
   --radius-shell: 20px;
 
+  /* Motion tokens (strong UI curves — GPU-composited transform/opacity only) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+
   /* Default Theme: Dark Navy Canvas (ADR-011) */
   --kivo-bg: #14263b;
   --kivo-bg-elevated: #102033;

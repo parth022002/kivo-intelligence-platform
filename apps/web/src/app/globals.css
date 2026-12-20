@@ -17,6 +17,31 @@ body {
   font-family: var(--font-inter), Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--kivo-lime);
+}
+
+/* Themed browser surfaces */
+::selection {
+  background-color: #31b58d;
+  color: #0f2922;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--kivo-bg-elevated);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--kivo-border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kivo-teal);
 }
 
 button,
@@ -24,10 +49,104 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+a {
+  text-underline-offset: 3px;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
 /* High-visibility focus state per Brand Guidelines v1.0 */
 :focus-visible {
   outline: 2px solid var(--kivo-focus-ring);
   outline-offset: 2px;
+}
+
+/* Card surfaces (single elevation declaration: crisp border, subtle interactive lift) */
+.kivo-card {
+  background-color: var(--kivo-surface);
+  border: 1px solid var(--kivo-border);
+  border-radius: var(--radius-card);
+}
+
+.kivo-card-alt {
+  background-color: var(--kivo-surface-alt);
+  border: 1px solid var(--kivo-border);
+  border-radius: var(--radius-card);
+}
+
+.kivo-card-interactive {
+  transition: transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kivo-card-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Purposeful GPU-composited motion (strictly respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes kivo-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes kivo-drawer-in {
+    from {
+      opacity: 0;
+      transform: translateX(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes kivo-pulse-dot {
+    0%, 100% {
+      opacity: 0.45;
+      transform: scale(0.92);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+
+  .kivo-enter {
+    animation: kivo-enter var(--duration-slow) var(--ease-out) both;
+  }
+
+  .kivo-stagger-1 {
+    animation: kivo-enter var(--duration-slow) var(--ease-out) 60ms both;
+  }
+  .kivo-stagger-2 {
+    animation: kivo-enter var(--duration-slow) var(--ease-out) 120ms both;
+  }
+  .kivo-stagger-3 {
+    animation: kivo-enter var(--duration-slow) var(--ease-out) 180ms both;
+  }
+  .kivo-stagger-4 {
+    animation: kivo-enter var(--duration-slow) var(--ease-out) 240ms both;
+  }
+
+  .kivo-drawer-panel {
+    animation: kivo-drawer-in var(--duration-base) var(--ease-drawer) both;
+  }
+
+  .kivo-pulse-dot {
+    animation: kivo-pulse-dot 1.2s ease-in-out infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -39,16 +158,4 @@ a {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-.kivo-card {
-  background-color: var(--kivo-surface);
-  border: 1px solid var(--kivo-border);
-  border-radius: var(--radius-card);
-}
-
-.kivo-card-alt {
-  background-color: var(--kivo-surface-alt);
-  border: 1px solid var(--kivo-border);
-  border-radius: var(--radius-card);
 }

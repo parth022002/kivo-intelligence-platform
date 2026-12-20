@@ -100,6 +100,7 @@ export default function HomePage() {
           </Link>
           <nav className="hidden items-center gap-7 text-sm font-medium text-[#c1cfdc] md:flex" aria-label="Primary">
             <a href="#studios" className="hover:text-white transition-colors">Studios</a>
+            <Link href="/assistant" className="hover:text-[#c7ea63] transition-colors">Agentic AI</Link>
             <a href="#workflow" className="hover:text-white transition-colors">How it works</a>
             <a href="#foundation" className="hover:text-white transition-colors">Foundation</a>
             <Link href="/security" className="hover:text-white transition-colors">Trust & privacy</Link>
@@ -121,7 +122,7 @@ export default function HomePage() {
       <section className="relative overflow-hidden border-b border-[#3a5068]/50">
         <HeroAmbientCanvas />
         <div className="relative z-10 mx-auto max-w-[1200px] px-4 py-16 lg:px-6 lg:py-24">
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="kivo-enter mx-auto max-w-3xl text-center">
             <Badge tone="learn" className="mb-5">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
               All 4 Studios Live · Learn · Research · Insight · Case
@@ -139,34 +140,31 @@ export default function HomePage() {
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
-                href="/learn"
+                href="/assistant"
                 className="inline-flex items-center gap-2 rounded-[10px] bg-[#31b58d] px-5 py-2.5 text-sm font-semibold text-[#0f2922] hover:bg-[#3dc49b] transition-colors"
               >
-                Explore Kivo Learn
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                Launch Agentic AI Copilot
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <a
-                href="#workflow"
+              <Link
+                href="/learn"
                 className="inline-flex items-center gap-2 rounded-[10px] border border-[#526477] bg-[#263b52]/70 px-5 py-2.5 text-sm font-medium text-white hover:bg-[#2d4560] transition-colors"
               >
-                See how it works
-              </a>
+                Open Learn Studio
+              </Link>
             </div>
           </div>
 
-          {/* Four studio cards echoing the supplied KIVO dark hero panel */}
+          {/* Four studio cards with purposeful staggered arrival & subtle hover lift */}
           <div id="studios" className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {studios.map((s) => {
+            {studios.map((s, idx) => {
               const Icon = s.icon;
               return (
                 <Link
                   key={s.name}
                   href={s.href}
-                  className={`group flex flex-col rounded-[12px] border p-5 transition-colors ${
-                    s.active
-                      ? "border-[#31b58d]/60 bg-[#263b52] hover:bg-[#2d4560]"
-                      : "border-[#3a5068] bg-[#1c3048]/85 hover:bg-[#263b52]"
-                  }`}
+                  className={`kivo-card-interactive kivo-stagger-${idx + 1} group flex flex-col rounded-[12px] border p-5 border-[#31b58d]/50 bg-[#263b52] hover:bg-[#2d4560]`}
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span

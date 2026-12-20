@@ -244,3 +244,41 @@ export interface CaseMemoMeta {
   citations: CitationDto[];
   invalid_citation_tags_stripped: string[];
 }
+
+export interface AgentTraceStep {
+  node: string;
+  tool: string;
+  summary: string;
+  result_count: number;
+  latency_ms: number;
+}
+
+export interface AgentMessageDto {
+  role: "user" | "assistant";
+  content: string;
+  response_type?: string;
+  intent?: string;
+  sub_queries?: string[];
+  retries?: number;
+  evidence_grade?: string;
+  evidence_status?: string;
+  groundedness?: number;
+  citations?: CitationDto[];
+  invalid_citation_tags_stripped?: string[];
+  trace?: AgentTraceStep[];
+  latency_ms?: number;
+  created_at: string;
+}
+
+export interface AgentThreadSummaryDto {
+  id: string;
+  workspace_id: string;
+  title: string;
+  message_count: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AgentThreadDetailDto extends AgentThreadSummaryDto {
+  messages: AgentMessageDto[];
+}
