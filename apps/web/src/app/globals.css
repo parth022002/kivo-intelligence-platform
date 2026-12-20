@@ -82,9 +82,78 @@ table {
     background-color var(--duration-fast) ease;
 }
 
+.kivo-btn-press {
+  transition: transform 140ms var(--ease-out),
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    opacity var(--duration-fast) ease;
+}
+
+.kivo-btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Vibrant brand-palette gradient & ambient glow utilities (Brand Guidelines v1.0) */
+.kivo-gradient-text {
+  background: linear-gradient(120deg, #73d7b5 0%, #31b58d 42%, #c7ea63 85%, #73d7b5 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kivo-hero-orb-teal {
+  background: radial-gradient(circle, rgba(49, 181, 141, 0.28) 0%, rgba(27, 155, 122, 0.1) 42%, transparent 72%);
+}
+
+.kivo-hero-orb-lime {
+  background: radial-gradient(circle, rgba(199, 234, 99, 0.18) 0%, rgba(115, 215, 181, 0.08) 45%, transparent 72%);
+}
+
+.kivo-hero-orb-mint {
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.16) 0%, rgba(115, 215, 181, 0.09) 45%, transparent 72%);
+}
+
+.kivo-section-glow {
+  background:
+    radial-gradient(60% 55% at 15% 0%, rgba(49, 181, 141, 0.12) 0%, transparent 70%),
+    radial-gradient(50% 55% at 90% 100%, rgba(199, 234, 99, 0.09) 0%, transparent 70%);
+}
+
+.kivo-cta-banner {
+  background:
+    radial-gradient(70% 120% at 8% 50%, rgba(49, 181, 141, 0.24) 0%, transparent 62%),
+    radial-gradient(60% 120% at 92% 30%, rgba(199, 234, 99, 0.14) 0%, transparent 60%),
+    linear-gradient(135deg, #132b3a 0%, #102033 55%, #122e31 100%);
+}
+
+.kivo-preview-topbar {
+  background: linear-gradient(90deg, rgba(21, 61, 51, 0.9) 0%, rgba(27, 155, 122, 0.35) 55%, rgba(199, 234, 99, 0.14) 100%);
+}
+
+.kivo-card-glow {
+  transition: transform var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) ease,
+    background-color var(--duration-base) ease;
+}
+
+.kivo-reveal {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .kivo-card-interactive:hover {
     transform: translateY(-2px);
+  }
+
+  .kivo-card-glow:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-accent, rgba(115, 215, 181, 0.5));
+  }
+
+  .kivo-copilot-btn:hover {
+    transform: translateY(-2px) scale(1.02);
   }
 }
 
@@ -93,7 +162,7 @@ table {
   @keyframes kivo-enter {
     from {
       opacity: 0;
-      transform: translateY(10px) scale(0.985);
+      transform: translateY(12px) scale(0.985);
     }
     to {
       opacity: 1;
@@ -123,6 +192,56 @@ table {
     }
   }
 
+  @keyframes kivo-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  @keyframes kivo-orb-drift-a {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(28px, -18px, 0) scale(1.07);
+    }
+  }
+
+  @keyframes kivo-orb-drift-b {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(-24px, 22px, 0) scale(1.06);
+    }
+  }
+
+  @keyframes kivo-gradient-shift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  @keyframes kivo-ping-soft {
+    0% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    80%, 100% {
+      opacity: 0;
+      transform: scale(1.85);
+    }
+  }
+
   .kivo-enter {
     animation: kivo-enter var(--duration-slow) var(--ease-out) both;
   }
@@ -139,13 +258,53 @@ table {
   .kivo-stagger-4 {
     animation: kivo-enter var(--duration-slow) var(--ease-out) 240ms both;
   }
+  .kivo-stagger-5 {
+    animation: kivo-enter var(--duration-slow) var(--ease-out) 300ms both;
+  }
+  .kivo-stagger-6 {
+    animation: kivo-enter var(--duration-slow) var(--ease-out) 360ms both;
+  }
 
   .kivo-drawer-panel {
     animation: kivo-drawer-in var(--duration-base) var(--ease-drawer) both;
   }
 
   .kivo-pulse-dot {
-    animation: kivo-pulse-dot 1.2s ease-in-out infinite;
+    animation: kivo-pulse-dot 1.4s ease-in-out infinite;
+  }
+
+  .kivo-ping-soft {
+    animation: kivo-ping-soft 2.2s var(--ease-out) infinite;
+  }
+
+  .kivo-float {
+    animation: kivo-float 6.5s ease-in-out infinite;
+  }
+
+  .kivo-orb-a {
+    animation: kivo-orb-drift-a 16s ease-in-out infinite;
+  }
+
+  .kivo-orb-b {
+    animation: kivo-orb-drift-b 20s ease-in-out infinite;
+  }
+
+  .kivo-gradient-text {
+    animation: kivo-gradient-shift 9s ease-in-out infinite;
+  }
+
+  .kivo-reveal {
+    transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+  }
+
+  .kivo-reveal[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+
+  .kivo-reveal[data-reveal="visible"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 

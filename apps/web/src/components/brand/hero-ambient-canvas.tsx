@@ -63,7 +63,7 @@ export function HeroAmbientCanvas() {
           const mat = new THREE.MeshBasicMaterial({
             color: palette[i % palette.length],
             transparent: true,
-            opacity: 0.55,
+            opacity: 0.78,
           });
           const mesh = new THREE.Mesh(geo, mat);
           mesh.position.set(x, y, z);
@@ -91,17 +91,17 @@ export function HeroAmbientCanvas() {
         const lineMat = new THREE.LineBasicMaterial({
           color: 0x73d7b5,
           transparent: true,
-          opacity: 0.16,
+          opacity: 0.24,
         });
         group.add(new THREE.LineSegments(lineGeo, lineMat));
 
         // Central wireframe diamond representing Kivo's knowledge core
         const coreGeo = new THREE.OctahedronGeometry(0.75, 0);
         const coreMat = new THREE.MeshBasicMaterial({
-          color: 0x31b58d,
+          color: 0xc7ea63,
           wireframe: true,
           transparent: true,
-          opacity: 0.28,
+          opacity: 0.34,
         });
         const coreMesh = new THREE.Mesh(coreGeo, coreMat);
         group.add(coreMesh);
@@ -151,7 +151,7 @@ export function HeroAmbientCanvas() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden opacity-75"
+      className="pointer-events-none absolute inset-0 overflow-hidden opacity-85"
     />
   );
 }

@@ -34,10 +34,11 @@ export function FloatingCopilot() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open Kivo Agentic AI Chatbot"
-          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 rounded-full border border-[#31b58d]/70 bg-[#153d33] px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(0,0,0,0.45)] hover:bg-[#1f5346] hover:-translate-y-0.5 transition-[transform,background-color] duration-150 cursor-pointer"
+          className="kivo-copilot-btn kivo-btn-press fixed bottom-5 right-5 z-50 inline-flex items-center gap-2.5 rounded-full border border-[#73d7b5]/60 bg-[linear-gradient(135deg,#153d33_0%,#1b6e57_60%,#1b9b7a_100%)] px-4 py-3 text-sm font-semibold text-white shadow-[0_12px_32px_rgba(0,0,0,0.45),0_0_24px_rgba(49,181,141,0.3)] hover:border-[#c7ea63]/75 transition-[transform,background-color,border-color] duration-150 cursor-pointer"
         >
-          <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#31b58d]/25 text-[#c7ea63]">
+          <span className="relative flex h-6 w-6 items-center justify-center rounded-full bg-[#c7ea63]/20 text-[#c7ea63]">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span className="kivo-ping-soft absolute inset-0 rounded-full border border-[#c7ea63]/70" />
             <span className="kivo-pulse-dot absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-[#c7ea63]" />
           </span>
           <span>Ask Kivo AI</span>
