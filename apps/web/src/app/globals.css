@@ -94,6 +94,39 @@ table {
 }
 
 /* Vibrant brand-palette gradient & ambient glow utilities (Brand Guidelines v1.0) */
+.kivo-page-canvas {
+  background:
+    radial-gradient(58% 36% at 10% 4%, rgba(49, 181, 141, 0.16) 0%, transparent 68%),
+    radial-gradient(48% 34% at 92% 10%, rgba(199, 234, 99, 0.1) 0%, transparent 68%),
+    radial-gradient(55% 32% at 86% 42%, rgba(96, 165, 250, 0.1) 0%, transparent 70%),
+    radial-gradient(52% 30% at 14% 66%, rgba(49, 181, 141, 0.12) 0%, transparent 70%),
+    radial-gradient(55% 32% at 82% 88%, rgba(199, 234, 99, 0.09) 0%, transparent 70%),
+    linear-gradient(180deg, #0f1f30 0%, #132539 28%, #102133 58%, #122437 82%, #0e1d2d 100%);
+}
+
+.kivo-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(115, 215, 181, 0.2) 22%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(199, 234, 99, 0.18) 78%,
+    transparent 100%
+  );
+}
+
+.kivo-hero-canvas-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 52% 50%, #000 32%, transparent 86%);
+  mask-image: radial-gradient(ellipse 68% 68% at 52% 50%, #000 32%, transparent 86%);
+}
+
+.kivo-surface-card {
+  background: rgba(16, 33, 52, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(8px);
+}
+
 .kivo-gradient-text {
   background: linear-gradient(120deg, #73d7b5 0%, #31b58d 42%, #c7ea63 85%, #73d7b5 100%);
   background-size: 220% 100%;
@@ -103,28 +136,22 @@ table {
 }
 
 .kivo-hero-orb-teal {
-  background: radial-gradient(circle, rgba(49, 181, 141, 0.28) 0%, rgba(27, 155, 122, 0.1) 42%, transparent 72%);
+  background: radial-gradient(circle, rgba(49, 181, 141, 0.26) 0%, rgba(27, 155, 122, 0.09) 44%, transparent 72%);
 }
 
 .kivo-hero-orb-lime {
-  background: radial-gradient(circle, rgba(199, 234, 99, 0.18) 0%, rgba(115, 215, 181, 0.08) 45%, transparent 72%);
+  background: radial-gradient(circle, rgba(199, 234, 99, 0.16) 0%, rgba(115, 215, 181, 0.07) 46%, transparent 72%);
 }
 
 .kivo-hero-orb-mint {
-  background: radial-gradient(circle, rgba(96, 165, 250, 0.16) 0%, rgba(115, 215, 181, 0.09) 45%, transparent 72%);
-}
-
-.kivo-section-glow {
-  background:
-    radial-gradient(60% 55% at 15% 0%, rgba(49, 181, 141, 0.12) 0%, transparent 70%),
-    radial-gradient(50% 55% at 90% 100%, rgba(199, 234, 99, 0.09) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(96, 165, 250, 0.14) 0%, rgba(115, 215, 181, 0.07) 46%, transparent 72%);
 }
 
 .kivo-cta-banner {
   background:
-    radial-gradient(70% 120% at 8% 50%, rgba(49, 181, 141, 0.24) 0%, transparent 62%),
-    radial-gradient(60% 120% at 92% 30%, rgba(199, 234, 99, 0.14) 0%, transparent 60%),
-    linear-gradient(135deg, #132b3a 0%, #102033 55%, #122e31 100%);
+    radial-gradient(65% 130% at 6% 50%, rgba(49, 181, 141, 0.26) 0%, transparent 62%),
+    radial-gradient(55% 120% at 94% 25%, rgba(199, 234, 99, 0.15) 0%, transparent 60%),
+    linear-gradient(135deg, rgba(18, 43, 58, 0.92) 0%, rgba(15, 32, 50, 0.94) 55%, rgba(18, 46, 49, 0.92) 100%);
 }
 
 .kivo-preview-topbar {

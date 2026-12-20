@@ -85,6 +85,7 @@ const audiences = [
     icon: GraduationCap,
     color: "#31b58d",
     tint: "rgba(49, 181, 141, 0.14)",
+    glow: "rgba(49, 181, 141, 0.1)",
   },
   {
     title: "Professors & Educators",
@@ -92,6 +93,7 @@ const audiences = [
     icon: Users,
     color: "#73d7b5",
     tint: "rgba(115, 215, 181, 0.14)",
+    glow: "rgba(115, 215, 181, 0.1)",
   },
   {
     title: "Researchers & Analysts",
@@ -99,6 +101,7 @@ const audiences = [
     icon: FlaskConical,
     color: "#c7ea63",
     tint: "rgba(199, 234, 99, 0.14)",
+    glow: "rgba(199, 234, 99, 0.08)",
   },
   {
     title: "Lifelong Learners",
@@ -106,6 +109,7 @@ const audiences = [
     icon: Lightbulb,
     color: "#60a5fa",
     tint: "rgba(96, 165, 250, 0.14)",
+    glow: "rgba(96, 165, 250, 0.09)",
   },
 ];
 
@@ -142,15 +146,15 @@ const exampleSteps = [
 const highlights = [
   { value: "4 Studios", label: "Learn to Case", color: "#31b58d" },
   { value: "Exact Page", label: "Source Citations", color: "#73d7b5" },
-  { value: "Any File", label: "PDF · Docs · Slides · CSV", color: "#c7ea63" },
+  { value: "All Formats", label: "PDF · Slides · CSV", color: "#c7ea63" },
   { value: "No Sign-Up", label: "Try Instantly", color: "#60a5fa" },
 ];
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#14263b] text-white flex flex-col">
-      {/* Slim sticky navigation */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#14263b]/80 backdrop-blur-md">
+    <div className="kivo-page-canvas min-h-screen text-white flex flex-col overflow-x-clip">
+      {/* Slim sticky navigation blended cleanly onto the unified canvas */}
+      <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0f1f30]/75 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-[1160px] items-center justify-between px-5">
           <Link href="/" aria-label="Kivo Intelligence Platform" className="kivo-btn-press">
             <KivoLogoLockup variant="on-dark" showDescriptor={false} />
@@ -184,29 +188,29 @@ export default function HomePage() {
         </div>
       </header>
 
-      <main className="flex-1">
-        {/* Balanced 2-column hero — vibrant ambient glow + clear, human copy */}
-        <section className="relative overflow-hidden border-b border-white/10">
-          {/* Drifting brand-palette ambient light orbs */}
-          <div
-            aria-hidden="true"
-            className="kivo-hero-orb-teal kivo-orb-a pointer-events-none absolute -left-32 -top-28 h-[460px] w-[460px] rounded-full blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="kivo-hero-orb-lime kivo-orb-b pointer-events-none absolute right-[-80px] top-[12%] h-[420px] w-[420px] rounded-full blur-2xl"
-          />
-          <div
-            aria-hidden="true"
-            className="kivo-hero-orb-mint pointer-events-none absolute bottom-[-140px] left-[32%] h-[360px] w-[520px] rounded-full blur-2xl"
-          />
+      <main className="relative flex-1">
+        {/* Continuous ambient light pools that flow smoothly across sections with ZERO hard cutoffs */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="kivo-hero-orb-teal kivo-orb-a absolute -left-36 -top-24 h-[560px] w-[560px] rounded-full blur-3xl" />
+          <div className="kivo-hero-orb-lime kivo-orb-b absolute -right-28 top-[120px] h-[520px] w-[520px] rounded-full blur-3xl" />
+          <div className="kivo-hero-orb-mint kivo-orb-a absolute left-[35%] top-[520px] h-[520px] w-[620px] rounded-full blur-3xl" />
+          <div className="kivo-hero-orb-teal kivo-orb-b absolute -left-40 top-[1180px] h-[540px] w-[540px] rounded-full blur-3xl opacity-75" />
+          <div className="kivo-hero-orb-lime kivo-orb-a absolute -right-32 top-[1680px] h-[520px] w-[520px] rounded-full blur-3xl opacity-75" />
+        </div>
 
-          <HeroAmbientCanvas />
+        {/* Hero — balanced 2-column layout with seamlessly masked ambient canvas */}
+        <section className="relative">
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px]">
+            <HeroAmbientCanvas />
+          </div>
 
-          <div className="relative z-10 mx-auto max-w-[1160px] px-5 py-14 lg:py-20">
-            <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
+          <div className="relative z-10 mx-auto max-w-[1160px] px-5 pt-16 pb-20 lg:pt-20 lg:pb-24">
+            <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
               <div className="kivo-enter">
-                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#73d7b5]/30 bg-[#153d33]/70 px-3 py-1 text-xs font-medium text-[#a6e9d2]">
+                <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#73d7b5]/30 bg-[#153d33]/65 px-3 py-1 text-xs font-medium text-[#a6e9d2]">
                   <span className="kivo-pulse-dot inline-block h-1.5 w-1.5 rounded-full bg-[#c7ea63]" />
                   <span>AI-powered learning, research &amp; insight</span>
                 </div>
@@ -215,7 +219,7 @@ export default function HomePage() {
                   Learn. Discover.{" "}
                   <span className="kivo-gradient-text">Understand.</span>
                 </h1>
-                <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-[#c6d5e3] sm:text-lg">
+                <p className="mt-4 max-w-[50ch] text-base leading-relaxed text-[#c6d5e3] sm:text-lg">
                   Turn your lectures, readings, papers, and spreadsheets into one calm workspace
                   where AI teaches with proof — every answer links right back to the exact page.
                 </p>
@@ -223,7 +227,7 @@ export default function HomePage() {
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link
                     href="/app"
-                    className="kivo-btn-press group inline-flex items-center gap-2 rounded-[10px] bg-[linear-gradient(135deg,#31b58d_0%,#73d7b5_100%)] px-5 py-2.5 text-sm font-semibold text-[#0b231d] shadow-[0_10px_28px_rgba(49,181,141,0.28)] hover:brightness-105"
+                    className="kivo-btn-press group inline-flex items-center gap-2 rounded-[10px] bg-[linear-gradient(135deg,#31b58d_0%,#73d7b5_100%)] px-5 py-2.5 text-sm font-semibold text-[#0b231d] shadow-[0_10px_28px_rgba(49,181,141,0.26)] hover:brightness-105"
                   >
                     Start exploring free
                     <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -243,18 +247,20 @@ export default function HomePage() {
                   </Link>
                 </div>
 
-                {/* Plain-English quick highlights with brand accents */}
-                <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6 sm:grid-cols-4">
+                {/* Razor-aligned single-line quick highlights */}
+                <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 sm:grid-cols-4">
                   {highlights.map((item) => (
-                    <div key={item.label}>
-                      <dt className="flex items-center gap-1.5 text-[11px] text-[#9fb3c6]">
+                    <div key={item.label} className="min-w-0">
+                      <dt className="flex items-center gap-1.5 text-[11px] text-[#9fb3c6] whitespace-nowrap">
                         <span
-                          className="inline-block h-1.5 w-1.5 rounded-full"
+                          className="inline-block h-1.5 w-1.5 shrink-0 rounded-full"
                           style={{ backgroundColor: item.color }}
                         />
-                        {item.label}
+                        <span className="truncate">{item.label}</span>
                       </dt>
-                      <dd className="mt-1 text-base font-semibold text-white">{item.value}</dd>
+                      <dd className="mt-1 text-[15px] font-semibold text-white whitespace-nowrap">
+                        {item.value}
+                      </dd>
                     </div>
                   ))}
                 </dl>
@@ -262,8 +268,7 @@ export default function HomePage() {
 
               {/* Right: Gently floating study experience preview */}
               <div className="kivo-stagger-2">
-                <div className="kivo-float relative rounded-[16px] border border-[#73d7b5]/30 bg-[#102033]/92 shadow-[0_24px_60px_rgba(0,0,0,0.42),0_0_40px_rgba(49,181,141,0.12)] overflow-hidden">
-                  {/* Colorful top accent hairline */}
+                <div className="kivo-float relative rounded-[16px] border border-[#73d7b5]/28 bg-[#0f2032]/90 backdrop-blur-md shadow-[0_24px_60px_rgba(0,0,0,0.42),0_0_44px_rgba(49,181,141,0.12)] overflow-hidden">
                   <div
                     aria-hidden="true"
                     className="h-[2px] w-full bg-[linear-gradient(90deg,#31b58d_0%,#73d7b5_45%,#c7ea63_80%,#60a5fa_100%)]"
@@ -277,13 +282,13 @@ export default function HomePage() {
                       </span>
                       <span>Kivo AI Study Assistant</span>
                     </div>
-                    <span className="rounded-full border border-[#a6e9d2]/30 bg-[#14263b]/50 px-2 py-0.5 text-[10px] font-medium text-[#a6e9d2]">
+                    <span className="rounded-full border border-[#a6e9d2]/30 bg-[#0f1f30]/55 px-2 py-0.5 text-[10px] font-medium text-[#a6e9d2]">
                       Example preview
                     </span>
                   </div>
 
                   <div className="p-5 space-y-4">
-                    <div className="rounded-[10px] border border-white/10 bg-[#14263b]/90 px-4 py-3 text-xs leading-relaxed text-[#eaf1f7]">
+                    <div className="rounded-[10px] border border-white/10 bg-[#14263b]/85 px-4 py-3 text-xs leading-relaxed text-[#eaf1f7]">
                       “What does Net Present Value tell us, and when should a project be accepted?”
                     </div>
 
@@ -305,7 +310,7 @@ export default function HomePage() {
                       ))}
                     </ul>
 
-                    <div className="rounded-[10px] border border-[#31b58d]/40 bg-[linear-gradient(135deg,rgba(21,61,51,0.58)_0%,rgba(49,181,141,0.16)_100%)] p-4 text-xs leading-relaxed text-[#eaf1f7]">
+                    <div className="rounded-[10px] border border-[#31b58d]/38 bg-[linear-gradient(135deg,rgba(21,61,51,0.58)_0%,rgba(49,181,141,0.16)_100%)] p-4 text-xs leading-relaxed text-[#eaf1f7]">
                       <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-medium text-[#a6e9d2]">
                         <CheckCircle2 className="h-3.5 w-3.5 text-[#c7ea63]" aria-hidden="true" />
                         <span>Grounded in your own notes</span>
@@ -327,136 +332,153 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Four studios focused on real outcomes */}
-        <section id="studios" className="relative overflow-hidden">
-          <div className="mx-auto max-w-[1160px] px-5 py-16">
-            <Reveal>
-              <div className="flex flex-col justify-between gap-3 pb-8 sm:flex-row sm:items-end">
-                <div>
-                  <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#73d7b5]">
-                    Four Connected Studios
-                  </span>
-                  <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
-                    One workspace. Four ways to think better.
-                  </h2>
-                  <p className="mt-1.5 max-w-[58ch] text-sm text-[#a6b8ca]">
-                    Whether you&apos;re studying for an exam, writing a paper, analyzing data, or
-                    solving a case — everything stays connected in one private library.
-                  </p>
-                </div>
-                <Link
-                  href="/vault"
-                  className="text-[13px] font-medium text-[#73d7b5] hover:text-[#c7ea63] transition-colors whitespace-nowrap"
-                >
-                  Upload your first file →
-                </Link>
-              </div>
-            </Reveal>
+        {/* Soft fading divider — never slices ambient glow */}
+        <div className="mx-auto max-w-[1160px] px-5">
+          <div className="kivo-divider" />
+        </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              {studios.map((s, idx) => {
-                const Icon = s.icon;
-                return (
-                  <Reveal key={s.name} delayMs={idx * 70}>
-                    <Link
-                      href={s.href}
-                      style={
-                        {
-                          "--card-accent": `${s.accent}88`,
-                          background: `radial-gradient(90% 90% at 0% 0%, ${s.glow} 0%, rgba(16, 32, 51, 0.92) 60%)`,
-                        } as CSSProperties
-                      }
-                      className="kivo-card-glow group flex h-full flex-col justify-between rounded-[14px] border border-white/10 p-6 sm:p-7"
-                    >
-                      <div>
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="flex items-center gap-3">
-                            <span
-                              className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/10 transition-transform duration-200 group-hover:scale-105"
-                              style={{ backgroundColor: s.tint, color: s.accent }}
-                            >
-                              <Icon className="h-5 w-5" aria-hidden="true" />
-                            </span>
-                            <h3 className="text-lg font-semibold text-white">{s.name}</h3>
-                          </div>
-                          <ArrowUpRight
-                            className="h-4 w-4 text-[#8fa4b8] transition-all duration-150 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <p className="mt-3.5 text-sm leading-relaxed text-[#c6d5e3]">{s.desc}</p>
-                        <ul className="mt-4 space-y-2 text-xs text-[#9fb3c6]">
-                          {s.features.map((f) => (
-                            <li key={f} className="flex items-center gap-2">
-                              <span
-                                className="h-1.5 w-1.5 rounded-full shrink-0"
-                                style={{ backgroundColor: s.accent }}
-                              />
-                              <span>{f}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </Link>
-                  </Reveal>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* Who it's for */}
-        <section id="who-its-for" className="kivo-section-glow border-y border-white/10 bg-[#102033]">
-          <div className="mx-auto max-w-[1160px] px-5 py-16">
-            <Reveal>
-              <div className="max-w-2xl">
-                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#c7ea63]">
-                  Built for People
+        {/* Four studios — unified card recipe */}
+        <section id="studios" className="relative z-10 mx-auto max-w-[1160px] px-5 py-20">
+          <Reveal>
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#73d7b5]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#31b58d]" />
+                  Four Connected Studios
                 </span>
-                <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
-                  Made for everyone who learns and builds knowledge
+                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
+                  One workspace. Four ways to think better.
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#a6b8ca]">
-                  Designed to feel effortless on day one — whether you&apos;re preparing for finals,
-                  guiding a classroom, or evaluating real-world data.
+                <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-[#a6b8ca]">
+                  Whether you&apos;re studying for an exam, writing a paper, analyzing data, or
+                  solving a case — everything stays connected in one private library.
                 </p>
               </div>
-            </Reveal>
-
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {audiences.map((person, idx) => {
-                const Icon = person.icon;
-                return (
-                  <Reveal key={person.title} delayMs={idx * 70}>
-                    <div
-                      style={{ "--card-accent": `${person.color}77` } as CSSProperties}
-                      className="kivo-card-glow h-full rounded-[14px] border border-white/10 bg-[#14263b]/75 p-5"
-                    >
-                      <span
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-white/10"
-                        style={{ backgroundColor: person.tint, color: person.color }}
-                      >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <h3 className="mt-4 text-sm font-semibold text-white">{person.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-[#a6b8ca]">{person.desc}</p>
-                    </div>
-                  </Reveal>
-                );
-              })}
+              <Link
+                href="/vault"
+                className="shrink-0 text-[13px] font-medium text-[#73d7b5] hover:text-[#c7ea63] transition-colors whitespace-nowrap"
+              >
+                Upload your first file →
+              </Link>
             </div>
+          </Reveal>
+
+          <div className="mt-9 grid gap-5 sm:grid-cols-2">
+            {studios.map((s, idx) => {
+              const Icon = s.icon;
+              return (
+                <Reveal key={s.name} delayMs={idx * 70}>
+                  <Link
+                    href={s.href}
+                    style={
+                      {
+                        "--card-accent": `${s.accent}88`,
+                        backgroundImage: `radial-gradient(95% 95% at 0% 0%, ${s.glow} 0%, transparent 62%)`,
+                      } as CSSProperties
+                    }
+                    className="kivo-surface-card kivo-card-glow group flex h-full flex-col justify-between rounded-[16px] p-6 sm:p-7"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex items-center gap-3">
+                          <span
+                            className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/10 transition-transform duration-200 group-hover:scale-105"
+                            style={{ backgroundColor: s.tint, color: s.accent }}
+                          >
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          </span>
+                          <h3 className="text-lg font-semibold text-white">{s.name}</h3>
+                        </div>
+                        <ArrowUpRight
+                          className="h-4 w-4 text-[#8fa4b8] transition-all duration-150 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
+                      </div>
+                      <p className="mt-3.5 text-sm leading-relaxed text-[#c6d5e3]">{s.desc}</p>
+                      <ul className="mt-4 space-y-2 text-xs text-[#9fb3c6]">
+                        {s.features.map((f) => (
+                          <li key={f} className="flex items-center gap-2">
+                            <span
+                              className="h-1.5 w-1.5 rounded-full shrink-0"
+                              style={{ backgroundColor: s.accent }}
+                            />
+                            <span>{f}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </section>
 
-        {/* Why Kivo — Vision, Trust & Builder Note for Recruiters / Investors */}
-        <section id="why-kivo" className="mx-auto max-w-[1160px] px-5 py-16">
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] items-start">
+        <div className="mx-auto max-w-[1160px] px-5">
+          <div className="kivo-divider" />
+        </div>
+
+        {/* Who it's for — seamless on the exact same canvas */}
+        <section id="who-its-for" className="relative z-10 mx-auto max-w-[1160px] px-5 py-20">
+          <Reveal>
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#c7ea63]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#c7ea63]" />
+                Built for People
+              </span>
+              <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
+                Made for everyone who learns and builds knowledge
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#a6b8ca]">
+                Designed to feel effortless on day one — whether you&apos;re preparing for finals,
+                guiding a classroom, or evaluating real-world data.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {audiences.map((person, idx) => {
+              const Icon = person.icon;
+              return (
+                <Reveal key={person.title} delayMs={idx * 70}>
+                  <div
+                    style={
+                      {
+                        "--card-accent": `${person.color}77`,
+                        backgroundImage: `radial-gradient(95% 95% at 0% 0%, ${person.glow} 0%, transparent 65%)`,
+                      } as CSSProperties
+                    }
+                    className="kivo-surface-card kivo-card-glow flex h-full flex-col rounded-[16px] p-6"
+                  >
+                    <span
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-[11px] border border-white/10"
+                      style={{ backgroundColor: person.tint, color: person.color }}
+                    >
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-[15px] font-semibold text-white">{person.title}</h3>
+                    <p className="mt-2 text-xs leading-relaxed text-[#a6b8ca]">{person.desc}</p>
+                  </div>
+                </Reveal>
+              );
+            })}
+          </div>
+        </section>
+
+        <div className="mx-auto max-w-[1160px] px-5">
+          <div className="kivo-divider" />
+        </div>
+
+        {/* Why Kivo — balanced vertical alignment + unified card system */}
+        <section id="why-kivo" className="relative z-10 mx-auto max-w-[1160px] px-5 py-20">
+          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <Reveal>
               <div>
-                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-[#73d7b5]">
+                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#73d7b5]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#60a5fa]" />
                   Trust &amp; Clarity
                 </span>
-                <h2 className="mt-1.5 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
+                <h2 className="mt-2 text-2xl font-semibold tracking-[-0.02em] text-white sm:text-3xl">
                   Why Kivo is different from a generic chatbot
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#a6b8ca]">
@@ -488,9 +510,9 @@ export default function HomePage() {
             </Reveal>
 
             <Reveal delayMs={100}>
-              <dl className="divide-y divide-white/10 rounded-[14px] border border-white/10 bg-[#102033]/75 px-6">
+              <dl className="kivo-surface-card divide-y divide-white/[0.08] rounded-[16px] px-6 sm:px-7">
                 {promises.map((p) => (
-                  <div key={p.label} className="grid gap-1.5 py-4 sm:grid-cols-[200px_1fr] sm:items-baseline">
+                  <div key={p.label} className="grid gap-1.5 py-5 sm:grid-cols-[200px_1fr] sm:items-baseline">
                     <dt className="flex items-center gap-2.5 text-sm font-medium text-white">
                       <span
                         className="h-2 w-2 rounded-full shrink-0"
@@ -507,7 +529,7 @@ export default function HomePage() {
         </section>
 
         {/* Closing invitation */}
-        <section className="mx-auto max-w-[1160px] px-5 pb-16">
+        <section className="relative z-10 mx-auto max-w-[1160px] px-5 pb-20">
           <Reveal>
             <div className="kivo-cta-banner flex flex-col items-start justify-between gap-6 rounded-[18px] border border-[#73d7b5]/25 px-7 py-10 sm:flex-row sm:items-center sm:px-10 sm:py-12">
               <div>
@@ -521,7 +543,7 @@ export default function HomePage() {
               <div className="flex flex-wrap gap-3">
                 <Link
                   href="/app"
-                  className="kivo-btn-press group inline-flex items-center gap-2 rounded-[10px] bg-[linear-gradient(135deg,#31b58d_0%,#73d7b5_100%)] px-5 py-2.5 text-sm font-semibold text-[#0b231d] shadow-[0_10px_28px_rgba(49,181,141,0.28)] hover:brightness-105"
+                  className="kivo-btn-press group inline-flex items-center gap-2 rounded-[10px] bg-[linear-gradient(135deg,#31b58d_0%,#73d7b5_100%)] px-5 py-2.5 text-sm font-semibold text-[#0b231d] shadow-[0_10px_28px_rgba(49,181,141,0.26)] hover:brightness-105"
                 >
                   Open workspace
                   <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
@@ -538,9 +560,12 @@ export default function HomePage() {
         </section>
       </main>
 
-      {/* Clean footer */}
-      <footer className="border-t border-white/10 bg-[#102033]">
-        <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 px-5 py-7 text-xs text-[#93a7ba] sm:flex-row sm:items-center">
+      {/* Footer softly separated on the same seamless canvas */}
+      <footer className="relative z-10">
+        <div className="mx-auto max-w-[1160px] px-5">
+          <div className="kivo-divider" />
+        </div>
+        <div className="mx-auto flex max-w-[1160px] flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-[#93a7ba] sm:flex-row sm:items-center">
           <p>
             © 2026 KIVO Intelligence Platform · Developed by{" "}
             <strong className="font-medium text-[#d8e3ed]">Parth Ahuja</strong>. All rights reserved.

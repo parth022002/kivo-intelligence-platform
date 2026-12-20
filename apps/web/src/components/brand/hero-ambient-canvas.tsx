@@ -151,7 +151,7 @@ export function HeroAmbientCanvas() {
     <div
       ref={containerRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden opacity-85"
+      className="kivo-hero-canvas-mask pointer-events-none absolute inset-0 overflow-hidden opacity-60"
     />
   );
 }
