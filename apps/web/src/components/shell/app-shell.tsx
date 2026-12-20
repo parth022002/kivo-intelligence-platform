@@ -24,7 +24,6 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { AgenticChatPanel } from "@/components/agent/agentic-chat-panel";
 import { KivoLogoLockup } from "@/components/brand/kivo-logo";
 import { useKivoTheme } from "@/components/providers";
 import { Badge } from "@/components/ui/primitives";
@@ -66,7 +65,6 @@ export function AppShell({
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [contextOpen, setContextOpen] = useState(Boolean(rightPanel));
-  const [copilotOpen, setCopilotOpen] = useState(false);
 
   const renderNavContent = (onNavigate?: () => void) => (
     <div className="flex h-full flex-col">
@@ -247,7 +245,7 @@ export function AppShell({
             {pathname !== "/assistant" && (
               <button
                 type="button"
-                onClick={() => setCopilotOpen(true)}
+                onClick={() => window.dispatchEvent(new Event("kivo:open-copilot"))}
                 className="inline-flex items-center gap-1.5 rounded-[10px] border border-[#31b58d]/50 bg-[#153d33]/80 px-3 py-1.5 text-xs font-semibold text-[#73d7b5] hover:bg-[#153d33] transition-colors cursor-pointer"
               >
                 <Sparkles className="h-3.5 w-3.5 text-[#c7ea63]" aria-hidden="true" />
@@ -308,39 +306,6 @@ export function AppShell({
           )}
         </div>
       </div>
-
-      {/* Global slide-over Agentic RAG Copilot drawer */}
-      {copilotOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end">
-          <div
-            className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
-            onClick={() => setCopilotOpen(false)}
-            aria-hidden="true"
-          />
-          <aside className="kivo-drawer-panel relative z-10 flex h-full w-full max-w-[460px] flex-col border-l border-[var(--kivo-border-strong)] bg-[var(--kivo-bg-elevated)]">
-            <div className="flex items-center justify-between border-b border-[var(--kivo-border)] px-4 py-2.5">
-              <Link
-                href="/assistant"
-                onClick={() => setCopilotOpen(false)}
-                className="text-xs font-medium text-[#73d7b5] hover:underline"
-              >
-                Open full Copilot view →
-              </Link>
-              <button
-                type="button"
-                onClick={() => setCopilotOpen(false)}
-                aria-label="Close Kivo AI Copilot"
-                className="rounded-[8px] p-1.5 text-[var(--kivo-text-secondary)] hover:bg-[var(--kivo-surface-alt)]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="flex-1 min-h-0">
-              <AgenticChatPanel compact />
-            </div>
-          </aside>
-        </div>
-      )}
     </div>
   );
 }

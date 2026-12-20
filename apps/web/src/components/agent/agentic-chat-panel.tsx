@@ -78,12 +78,10 @@ function TraceInspector({ msg }: { msg: AgentMessageDto }) {
 export function AgenticChatPanel({
   initialWorkspaceId,
   threadId,
-  compact = false,
   onThreadUpdated,
 }: {
   initialWorkspaceId?: string;
   threadId?: string | null;
-  compact?: boolean;
   onThreadUpdated?: (newThreadId: string, title: string) => void;
 }) {
   const [workspaces, setWorkspaces] = useState<WorkspaceDto[]>([]);
@@ -265,31 +263,42 @@ export function AgenticChatPanel({
       </div>
 
       {/* Messages area */}
-      <div className={`flex-1 overflow-y-auto px-4 py-4 space-y-4 ${compact ? "max-h-[calc(100vh-190px)]" : ""}`}>
+      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
         {messages.length === 0 && !streaming && (
-          <div className="kivo-enter py-6 text-center space-y-4">
-            <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-[14px] bg-[#153d33] text-[#73d7b5]">
-              <Bot className="h-6 w-6" aria-hidden="true" />
+          <div className="kivo-enter py-4 text-center space-y-3.5">
+            <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-[14px] bg-[#153d33] text-[#73d7b5]">
+              <Bot className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <h3 className="text-base font-semibold">Ask across your entire Knowledge Vault</h3>
-              <p className="mx-auto mt-1 max-w-md text-xs text-[var(--kivo-text-secondary)]">
+              <h3 className="text-base font-semibold">Ask across your Knowledge Vault</h3>
+              <p className="mx-auto mt-1 max-w-md text-xs leading-relaxed text-[var(--kivo-text-secondary)]">
                 Plans search sub-queries, fuses BM25 rankings via RRF, retries automatically when
                 evidence is weak (CRAG), runs AST-safe math, and verifies every citation tag.
               </p>
             </div>
-            <div className="flex flex-wrap justify-center gap-2 pt-1">
-              {QUICK_PROMPTS.map((q) => (
-                <button
-                  key={q}
-                  type="button"
-                  onClick={() => void sendMessage(q)}
-                  className="rounded-full border border-[var(--kivo-border-strong)] bg-[var(--kivo-surface-alt)] px-3 py-1.5 text-xs text-[var(--kivo-text-secondary)] hover:border-[#31b58d] hover:text-[var(--kivo-text)] transition-colors"
+            {workspaces.length === 0 ? (
+              <div className="pt-1">
+                <a
+                  href="/workspaces"
+                  className="inline-flex items-center gap-1.5 rounded-[10px] bg-[#31b58d] px-4 py-2 text-xs font-semibold text-[#0f2922] hover:bg-[#3dc49b] transition-colors"
                 >
-                  {q}
-                </button>
-              ))}
-            </div>
+                  Create your first workspace →
+                </a>
+              </div>
+            ) : (
+              <div className="flex flex-wrap justify-center gap-2 pt-1">
+                {QUICK_PROMPTS.map((q) => (
+                  <button
+                    key={q}
+                    type="button"
+                    onClick={() => void sendMessage(q)}
+                    className="rounded-full border border-[var(--kivo-border-strong)] bg-[var(--kivo-surface-alt)] px-3 py-1.5 text-xs text-[var(--kivo-text-secondary)] hover:border-[#31b58d] hover:text-[var(--kivo-text)] transition-colors cursor-pointer"
+                  >
+                    {q}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         )}
 

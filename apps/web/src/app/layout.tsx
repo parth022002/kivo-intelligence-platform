@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { FloatingCopilot } from "@/components/agent/floating-copilot";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
@@ -28,7 +29,10 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="dark" className={inter.variable} suppressHydrationWarning>
       <body className="min-h-screen antialiased">
-        <Providers>{children}</Providers>
+        <Providers>
+          {children}
+          <FloatingCopilot />
+        </Providers>
       </body>
     </html>
   );
