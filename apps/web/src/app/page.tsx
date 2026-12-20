@@ -20,7 +20,7 @@ import { Badge } from "@/components/ui/primitives";
 const studios = [
   {
     name: "Kivo Learn",
-    shortLabel: "Release 1 · Available",
+    shortLabel: "Live",
     active: true,
     tone: "learn" as const,
     accent: "#31b58d",
@@ -31,34 +31,34 @@ const studios = [
   },
   {
     name: "Kivo Research",
-    shortLabel: "Planned · Phase 5/6",
-    active: false,
-    tone: "neutral" as const,
+    shortLabel: "Live",
+    active: true,
+    tone: "research" as const,
     accent: "#a6e9d2",
     description:
-      "Structured research briefs, permitted source discovery, screening tables, evidence matrices, and cited synthesis.",
+      "Structured research briefs, agreement vs contradiction checks, evidence matrices, and verified cited synthesis.",
     icon: Compass,
     href: "/research",
   },
   {
     name: "Kivo Insight",
-    shortLabel: "Planned · Phase 5/6",
-    active: false,
-    tone: "neutral" as const,
+    shortLabel: "Live",
+    active: true,
+    tone: "insight" as const,
     accent: "#d5f477",
     description:
-      "Transparent dataset profiling, previewed reversible cleaning plans, explicit KPI definitions, and reproducible reports.",
+      "Deterministic CSV profiling, missingness & duplicate audits, outlier checks, visual completeness bars, and AI summaries.",
     icon: LineChart,
     href: "/insight",
   },
   {
     name: "Kivo Case",
-    shortLabel: "Planned · Phase 7",
-    active: false,
-    tone: "neutral" as const,
+    shortLabel: "Live",
+    active: true,
+    tone: "case" as const,
     accent: "#6dceaa",
     description:
-      "Fact-vs-assumption tagging, editable issue trees, framework rationales, scenario analysis, and reviewable decision memos.",
+      "Fact-vs-assumption tagging, issue trees, framework rationales, Best/Base/Worst scenario EV math, and decision memos.",
     icon: Briefcase,
     href: "/case",
   },
@@ -124,7 +124,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-3xl text-center">
             <Badge tone="learn" className="mb-5">
               <Sparkles className="h-3 w-3" aria-hidden="true" />
-              Release 1 · Kivo Learn Studio & Knowledge Vault
+              All 4 Studios Live · Learn · Research · Insight · Case
             </Badge>
             <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[52px] lg:leading-[1.1]">
               Learn. Discover. Understand.
@@ -182,7 +182,7 @@ export default function HomePage() {
                     {s.description}
                   </p>
                   <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#73d7b5] group-hover:translate-x-0.5 transition-transform">
-                    {s.active ? "Open studio" : "View planned scope"}
+                    Open studio
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </Link>
