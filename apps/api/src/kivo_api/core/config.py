@@ -36,8 +36,10 @@ class Settings(BaseSettings):
     )
     database_url_unpooled: str | None = None
 
-    # Redis & Celery
+    # Redis & Celery (local Redis or Upstash TLS `rediss://` + REST)
     redis_url: str = "redis://localhost:6379/0"
+    upstash_redis_rest_url: str | None = None
+    upstash_redis_rest_token: str | None = None
     celery_broker_url: str = "redis://localhost:6379/1"
     celery_result_backend: str = "redis://localhost:6379/2"
     job_signing_secret: str = "local-dev-only-change-before-production-32bytes"

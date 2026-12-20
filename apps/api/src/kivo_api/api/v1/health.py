@@ -35,9 +35,24 @@ async def readiness() -> dict[str, object]:
     except Exception:
         db_ok = False
 
+    redis_status = "not_configured"
+    if settings.upstash_redis_rest_url and settings.upstash_redis_rest_token:
+        try:
+            import httpx
+
+            async with httpx.AsyncClient(timeout=5.0) as client:
+                resp = await client.get(
+                    f"{settings.upstash_redis_rest_url.rstrip('/')}/ping",
+                    headers={"Authorization": f"Bearer {settings.upstash_redis_rest_token}"},
+                )
+            redis_status = "up" if resp.status_code == 200 else "down"
+        except Exception:
+            redis_status = "down"
+
     return {
         "status": "ready" if db_ok else "degraded",
         "database": "up" if db_ok else "down",
+        "redis": redis_status,
         "ocr_enabled": settings.ocr_enabled,
         "max_upload_bytes": settings.max_upload_bytes,
     }

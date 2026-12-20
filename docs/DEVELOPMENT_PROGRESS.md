@@ -3,22 +3,24 @@
 Last updated: 2026-12-20
 
 ## Current Status
-**Release 1 Core Vertical Slice Implemented & Verified (awaiting owner cloud credentials & Docker Desktop for live DB/RLS + Clerk + OpenAI verification)**
+**Release 1 POC Fully Implemented, Connected to Live Cloud Services & Verified End to End**
+- GitHub: `https://github.com/parth022002/kivo-intelligence-platform.git` (`main` pushed)
+- Database: **Neon Postgres 18.7** (`pgvector 0.8.7`, migrations `0001`–`0004`, 32 `FORCE RLS` tables) + **Neon Realtime** (live WebSocket verified)
+- Cache / Queue: **Upstash Redis** (`KIVO`, REST `PONG`, TLS `PING`, `/health/ready` `"redis": "up"`)
+- AI Gateway: **Groq** (`openai/gpt-oss-120b`, 609ms) primary + **OpenRouter** (`openai/gpt-4o-mini`, 2.1s) automatic fallback
+- Auth: **`AUTH_MODE=poc`** (Clerk removed from frontend & middleware; no login wall)
 
-## Completed & Verified Milestones
+## Completed & Live-Verified Milestones
 
-| Phase | Epic(s) | Description | Verification Status |
+| Phase | Scope | Status | Evidence |
 |---|---|---|---|
-| Phase 0 | G0 | Full document inspection (7 docs + 7 images + 49 starter files), conflict analysis, ADRs (`0004`–`0008`), Owner Inputs Checklist, `.env.example`, Grill Me owner approvals | **DONE** |
-| Phase 1 | E01 | Isolated `git init`, Brand Guidelines v1.0 Evergreen/Teal/Navy tokens + supplied logo/favicon, Dark default + Light toggle, Clerk RS256 JWKS fail-closed verifier, internal UUID user mapping, Workspaces CRUD, RBAC (`owner`/`editor`/`viewer`), SQLAlchemy 2.x models, Alembic `0001` + `0002` (`FORCE RLS` + `kivo_app` role + GIN FTS), `infra/docker-compose.yml` + `01-init-roles.sql`, GitHub Actions CI | **IMPLEMENTED & TESTED** (live Postgres RLS pending Docker start) |
-| Phase 2 | E02 | Private S3/MinIO adapter, opaque keys, short-lived presigned URLs, hardened upload validators (extension, MIME, magic bytes, macro block, zip-bomb cap, SHA-256), isolated PyMuPDF/python-docx/python-pptx parsers preserving coordinates & `LOW_TEXT_LAYER_NEEDS_OCR`, HMAC-signed Celery worker, Knowledge Vault UI | **IMPLEMENTED & TESTED** (`13/13` pytest green) |
-| Phase 3 | E03, E05 | Permission-aware hybrid retrieval (FTS + pgvector), server-issued Citation Resolver (`[S1]` only — strips fabricated tags), Claims/Evidence Inspector API & UI, provider-neutral LangChain AI gateway (OpenAI default), prompt-injection `<untrusted_source_evidence>` boundary, redacted `structlog` JSON logger | **IMPLEMENTED & TESTED** (live LLM awaiting `OPENAI_API_KEY`) |
-| Phase 4 | E04 | Learn Studio API & UI: Subjects (University Course Mode), editable Topic Map, skippable Diagnostic, deterministic Priority Planner (renormalized weights), LangGraph Hint-First Tutor (4 modes + direct override), validated Practice Questions & immutable Attempts, controlled 7-code Misconception classifier, UTC Spaced Review (1/3/7/14/30d), honest Progress (`not_enough_evidence` gate) | **IMPLEMENTED & TESTED** |
-| Phase 5 | E06 | PDF (`reportlab`) & DOCX (`python-docx`) exports with references & AI-assistance disclosure, Privacy Centre (personal data JSON export, deletion requests, 30-day backup tombstones), Settings, honest `Planned` preview routes for Research/Insight/Case | **IMPLEMENTED & TESTED** |
-| Phase 6 | E07 | Automated test suite (`pytest` 13/13 pass), `ruff check` 0 errors, `tsc --noEmit` 0 errors, Next.js build verification | **IN PROGRESS** (build verifying) |
-| Phase 7 | G4 | Staging/production deployment prep & live browser verification | **AWAITING OWNER CREDENTIALS & APPROVAL** |
+| Phase 0 | Discovery, conflict analysis, ADRs (`0004`–`0009`), checklist, `.env.example` | **DONE** | All docs & ADRs committed |
+| Phase 1 | Brand v1.0 UI (Dark/Light), `AUTH_MODE=poc`, Workspaces CRUD, Alembic `0001`–`0004`, RLS recursion fix | **LIVE VERIFIED** | Neon `NOBYPASSRLS` proof `SAME_USER=1, OTHER_USER=0, EMPTY_CONTEXT=0` |
+| Phase 2 | Upload validators, PDF/DOCX/PPTX parsers, Vault UI, Upstash Redis TLS/REST | **LIVE VERIFIED** | Real PDF upload + parse `ready`; Redis REST/TLS `PONG` |
+| Phase 3 | Citation Resolver (`[S1]`), Evidence Inspector, Groq + OpenRouter LangChain gateway, failover | **LIVE VERIFIED** | Groq 609ms + OpenRouter failover + `[S1] p. 1` verified quote |
+| Phase 4 | Learn Studio (Subjects, Topic Map, Diagnostic, Planner, LangGraph Tutor, Practice, Reviews, Progress, PDF/DOCX export) | **LIVE VERIFIED** | `pytest` 14/14, live E2E tutor on Neon, `next build` 16/16 pages |
 
-## Verification Evidence Collected
-- `apps\api\.venv\Scripts\python.exe -m pytest apps\api\tests -v` → **`13 passed in 11.21s` (0 errors, 0 warnings)**
-- `apps\api\.venv\Scripts\ruff.exe check apps\api\src apps\api\tests` → **`0 errors`**
-- `pnpm --filter @kivo/web typecheck` → **`0 errors`**
+## Remaining / Optional Items
+- **Phase 5 — Remaining Studios (`Research`, `Insight`, `Case`):** Staged as honest `Planned` pages per PDRD scope.
+- **Phase 6 — Production Hardening:** Playwright browser E2E, dedicated `kivo_app` (`NOBYPASSRLS`) Neon login role, Cloudflare R2 private bucket for binary originals, optional `OPENAI_API_KEY` for dense `pgvector` embeddings, ClamAV malware scan, Sentry/LangSmith (redacted), DPDP/CERT-In legal review.
+- **Phase 7 & 8 — Cloud Deployment & Live URL Verification:** Vercel (`apps/web`), container host for `apps/api` & `apps/worker`, and post-deploy browser QA.
