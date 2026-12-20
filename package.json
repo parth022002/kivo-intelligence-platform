@@ -1,0 +1,15 @@
+{
+  "name": "kivo",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter @kivo/web dev",
+    "build": "pnpm --filter @kivo/web build",
+    "lint": "pnpm --filter @kivo/web lint",
+    "typecheck": "pnpm --filter @kivo/web typecheck"
+  },
+  "dependencies": {
+    "@neon/config": "^1.18.1",
+    "@neon/env": "^2.1.30"
+  }
+}

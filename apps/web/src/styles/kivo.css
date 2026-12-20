@@ -1,0 +1,73 @@
+/* KIVO Brand Guidelines & Digital Product Design System v1.0
+ * Core identity: Evergreen #153D33 | Teal #1B9B7A | Mint #73D7B5 | Citrus Lime #C7EA63
+ * Dark Canvas (Default): Navy #14263B | Slate #263B52 | Surface Alt #1C3048
+ * Light Canvas (Optional): #F6F9F7 | White #FFFFFF | Evergreen Text #173F35
+ */
+
+:root {
+  /* Core brand palette (invariant across themes) */
+  --kivo-evergreen: #153d33;
+  --kivo-deep-green: #245b4e;
+  --kivo-teal: #1b9b7a;
+  --kivo-teal-bright: #31b58d;
+  --kivo-mint: #73d7b5;
+  --kivo-lime: #c7ea63;
+  --kivo-sage: #617a70;
+  --kivo-cream: #f1f8e9;
+
+  /* Studio context accents */
+  --studio-learn: #31b58d;
+  --studio-research: #a6e9d2;
+  --studio-insight: #d5f477;
+  --studio-case: #6dceaa;
+
+  /* Semantic status colors (always paired with text/icon) */
+  --kivo-success: #31b58d;
+  --kivo-warning: #eab308;
+  --kivo-danger: #ef4444;
+  --kivo-info: #60a5fa;
+
+  /* Layout rhythm */
+  --kivo-sidebar-width: 248px;
+  --kivo-sidebar-collapsed: 72px;
+  --kivo-topbar-height: 64px;
+
+  /* Shape language */
+  --radius-sm: 6px;
+  --radius-control: 10px;
+  --radius-card: 12px;
+  --radius-shell: 20px;
+
+  /* Default Theme: Dark Navy Canvas (ADR-011) */
+  --kivo-bg: #14263b;
+  --kivo-bg-elevated: #102033;
+  --kivo-surface: #263b52;
+  --kivo-surface-alt: #1c3048;
+  --kivo-surface-hover: #2d4560;
+  --kivo-text: #ffffff;
+  --kivo-text-secondary: #c1cfdc;
+  --kivo-text-muted: #93a7ba;
+  --kivo-border: #3a5068;
+  --kivo-border-strong: #526477;
+  --kivo-focus-ring: #c7ea63;
+  --kivo-primary-bg: #31b58d;
+  --kivo-primary-hover: #3dc49b;
+  --kivo-primary-text: #0f2922;
+}
+
+[data-theme="light"] {
+  --kivo-bg: #f6f9f7;
+  --kivo-bg-elevated: #edf4f0;
+  --kivo-surface: #ffffff;
+  --kivo-surface-alt: #edf4f0;
+  --kivo-surface-hover: #e3eee8;
+  --kivo-text: #173f35;
+  --kivo-text-secondary: #3b584e;
+  --kivo-text-muted: #617a70;
+  --kivo-border: #d9e5df;
+  --kivo-border-strong: #b6cbc1;
+  --kivo-focus-ring: #1b9b7a;
+  --kivo-primary-bg: #153d33;
+  --kivo-primary-hover: #1f5346;
+  --kivo-primary-text: #ffffff;
+}
